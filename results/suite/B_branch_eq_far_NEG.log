@@ -1,0 +1,3 @@
+## run: top=formBR_B core=B depth=140 engine=bmc3 defs='-DEQ_FAR -DNEG' bsrc='orig'
+Output 0 of miter "/home/rudra/formal/build/formBR_B_EQ_FAR_NEG_abc" was asserted in frame 135. Time =     9.45 sec
+##   Status: FAILED

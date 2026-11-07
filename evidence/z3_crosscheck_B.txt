@@ -1,0 +1,9 @@
+# z3 (yosys-smtbmc) cross-check of DUT-B jobs under the exact two-edge model (clk2fflogic), depth 88 half-cycles.
+# Run before the ABC suite existed; per-job timeout 3600 s. Jobs with depth >= 120 were stopped (infeasible for z3).
+# Times are as reported by yosys-smtbmc.
+formB_NEG: ##   0:25:58  Status: FAILED
+formB: ##   0:27:25  Status: PASSED
+formR_B_NEG: ##   0:37:58  Status: FAILED
+formR_B_SMALLOPS: ##   0:17:51  Status: PASSED
+formR_B_SMALLOPS_NEG: ##   2:13:44  Status: FAILED
+formR_B: TIMEOUT (3600 s, no verdict)

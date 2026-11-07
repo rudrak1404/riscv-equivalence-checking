@@ -1,0 +1,8 @@
+class                   biased    nobias        x0     total
+D1 only                      0         0       124       124
+D2 only                    413        63        90       566
+D2+D3                      159         6        39       204
+D2+D3+D6                   176        17        40       233
+D1 + branch bugs             0         0        42        42
+UNEXPLAINED                  0         0         0         0
+failing programs           748        86       335      1169

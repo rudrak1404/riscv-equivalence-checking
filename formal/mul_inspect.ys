@@ -1,0 +1,3 @@
+script build/mul_eq_wr.ys
+select -list t:$mul
+dump t:$mul

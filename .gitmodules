@@ -1,0 +1,6 @@
+[submodule "ultraembedded_riscv"]
+	path = ultraembedded_riscv
+	url = https://github.com/ultraembedded/riscv.git
+[submodule "jasonlin_cpu"]
+	path = jasonlin_cpu
+	url = https://github.com/jasonlin316/RISC-V-CPU.git

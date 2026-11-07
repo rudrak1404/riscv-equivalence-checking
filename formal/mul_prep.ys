@@ -1,0 +1,10 @@
+# Equivalence-preserving preparation of the MUL miter (opt/wreduce are sound rewrites).
+read_verilog -formal {DEFS} -I ultraembedded_riscv/core/riscv ultraembedded_riscv/core/riscv/riscv_multiplier.v jasonlin_cpu/src/ALU.v formal/mul_eq.v
+prep -top mul_eq
+flatten
+async2sync
+dffunmap
+opt
+wreduce
+opt
+dffunmap
