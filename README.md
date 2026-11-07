@@ -1,9 +1,9 @@
-# Project 3 — Equivalence checking of two RISC-V processors
+# Project 3: Equivalence checking of two RISC-V processors
 
-* **DUT-A**: `ultraembedded_riscv/core/riscv` (`riscv_core`, RV32IM) — upstream, unmodified.
-* **DUT-B**: `jasonlin_cpu/src` (`CPU`, 5-stage RV32 subset with a serial instruction loader) — upstream, unmodified.
+* DUT-A: `ultraembedded_riscv/core/riscv` (`riscv_core`, RV32IM), upstream and unmodified.
+* DUT-B: `jasonlin_cpu/src` (`CPU`, 5-stage RV32 subset with a serial instruction loader), upstream and unmodified.
 
-Method and results: **[REPORT.md](REPORT.md)**. Plan: [PLAN.md](PLAN.md). Raw numbers: `results/SUMMARY.md` (generated).
+Method and results: [REPORT.md](REPORT.md). Plan: [PLAN.md](PLAN.md). Raw numbers: `results/SUMMARY.md` (generated).
 
 ## Getting the code
 
@@ -48,7 +48,7 @@ python3 harness/directed.py                       # directed probes (gold/A/B)
 python3 harness/run_cosim.py <seed0> <n> [--nobias] [--x0]
 python3 harness/replay.py --brcex <i1> <i2> <gap> # replay a branch counterexample in simulation
 python3 harness/minimize.py <seed> ...            # delta-debug a failing random program
-python3 harness/vendor_check.py                   # why B passes its own vendor test (D2 masked by luck)
+python3 harness/vendor_check.py                   # why B passes its own vendor test (the shipped test hides D2)
 python3 harness/make_fixed_B.py [--out DIR] [F1 F2 F3 F4]   # build a patched copy of B
 bash formal/run_alu.sh                            # exhaustive ALU equivalence (DEFS=-DNEG: negative control)
 bash formal/run_mul.sh                            # MUL equivalence, all 32-bit operands
@@ -70,8 +70,8 @@ build/                    generated binaries, AIGER/SMT2 files, counterexamples,
 
 ## Notes
 
-* DUT-B writes its register file on the **negative** clock edge. All B formal runs use an explicit
+* DUT-B writes its register file on the negative clock edge. All B formal runs use an explicit
   `$global_clock`-driven clock and `clk2fflogic`, so one solver step is half a cycle and the negedge write is
   modelled exactly (B depths are given in half-cycle steps). See REPORT.md, "Modelling B exactly".
-* Every check has a **negative control** (a deliberately wrong specification) that must fail; the suite
+* Every check has a negative control (a deliberately wrong specification) that must fail; the suite
   verifies this automatically.

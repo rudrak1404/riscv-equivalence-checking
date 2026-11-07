@@ -22,7 +22,7 @@ module formBR_A(input clk);
   wire [4:0] nw = 5'd7 + g;
   wire eq = (i1 == i2);
 `ifdef NEG
-  wire [31:0] exp = eq ? 32'd1 : 32'd16;   // negative control: wrong in BOTH branch outcomes, must FAIL
+  wire [31:0] exp = eq ? 32'd1 : 32'd16;   // negative control: wrong in both branch outcomes, must FAIL
 `else
   wire [31:0] exp = eq ? 32'd0 : 32'd15;
 `endif

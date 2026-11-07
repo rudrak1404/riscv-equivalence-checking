@@ -1,38 +1,34 @@
-# Equivalence Checking of Two RISC-V Processors — Project Report
+# Equivalence Checking of Two RISC-V Processors: Project Report
 
-**Course project 3: methodology for equivalence checking of two RISC-V designs.**
+Course project 3: methodology for equivalence checking of two RISC-V designs.
 DUT-A: `ultraembedded/riscv` (`core/riscv`). DUT-B: `jasonlin316/RISC-V-CPU` (`src`).
-Both designs are used **unmodified**. Every number in this report comes from `results/SUMMARY.md`, which
+Both designs are used unmodified. Every number in this report comes from `results/SUMMARY.md`, which
 `run_all.sh` regenerates from scratch (see [README.md](README.md)).
-
----
 
 ## 1. Summary
 
 The two cores cannot be fully equivalent: B implements only a small subset of RV32 and loads programs through
-an unusual serial loader. We therefore define equivalence on the **common instruction subset**, under explicitly
+an unusual serial loader. We therefore define equivalence on the common instruction subset, under explicitly
 stated environment constraints, and check it with three independent techniques that cross-validate each other:
 
 | technique | what it establishes |
 |---|---|
-| exhaustive leaf-level proofs | the two ALUs (ADD/SUB/AND/OR) and the two multipliers agree for **all** 32-bit operands |
-| whole-pipeline formal checks on symbolic programs | each core computes the ISA result for every value of the symbolic operands, registers and op of a program template; B is checked through its **real loader** |
+| exhaustive leaf-level proofs | the two ALUs (ADD/SUB/AND/OR) and the two multipliers agree for all 32-bit operands |
+| whole-pipeline formal checks on symbolic programs | each core computes the ISA result for every value of the symbolic operands, registers and op of a program template; B is checked through its real loader |
 | differential co-simulation (golden model vs A vs B) | 5,200 constrained-random programs and 17 directed probes |
 
-**Results.**
+Main results:
 
-* **DUT-A conforms to the ISA on everything checked.** It matched the golden model on 5,200/5,200 random
+* DUT-A conforms to the ISA on everything checked. It matched the golden model on 5,200/5,200 random
   programs and 17/17 directed probes, and passed every formal check.
-* **DUT-B deviates from the ISA.** It matched on 4,031/5,200 programs (77.5%). Six divergences (D1–D6) were
+* DUT-B deviates from the ISA. It matched on 4,031/5,200 programs (77.5%). Six divergences (D1-D6) were
   found, five of them functional, and each was traced to specific RTL lines.
-* **The divergence catalogue is complete for the tested space.** A copy of B with four minimal RTL fixes
-  (F1–F4) matches the golden model on **5,200/5,200** programs and passes the formal checks the original fails.
-  Every one of the 1,169 failing programs is attributed to specific divergences, with **0 unexplained**.
-* **A and B are equivalent on the common subset wherever B's bugs are not triggered.** Every failing program
+* The divergence catalogue is complete for the tested space. A copy of B with four minimal RTL fixes
+  (F1-F4) matches the golden model on 5,200/5,200 programs and passes the formal checks the original fails.
+  Every one of the 1,169 failing programs is attributed to specific divergences, with 0 unexplained.
+* A and B are equivalent on the common subset wherever B's bugs are not triggered. Every failing program
   contains a BEQ or an x0 write (checked: 0 of 1,169 exceptions). The formal templates without branches or x0
   writes are proven on both cores against the same specification.
-
----
 
 ## 2. The designs and the common subset
 
@@ -40,18 +36,18 @@ stated environment constraints, and check it with three independent techniques t
 |---|---|---|
 | ISA | RV32IM (+ CSR, optional MMU) | ADD, SUB, AND, OR, MUL, ADDI, LW, SW, BEQ (+ one custom vector op) |
 | pipeline | multi-stage with bypassing; separate 2-stage multiplier | classic 5-stage; branch resolved in ID |
-| program memory | external fetch interface (`mem_i_*` handshake) | internal 64 words, filled by an 8-bit **serial loader** (`0xFE` start, bytes MSB-first, `0xFF` end) |
+| program memory | external fetch interface (`mem_i_*` handshake) | internal 64 words, filled by an 8-bit serial loader (`0xFE` start, bytes MSB-first, `0xFF` end) |
 | data memory | external interface (`mem_d_*` handshake) | internal, 32 bytes |
-| register file | posedge flops | written on the **negative** clock edge |
+| register file | posedge flops | written on the negative clock edge |
 
-**ISA_COMMON** = {ADD, SUB, AND, OR, MUL, ADDI, LW, SW, BEQ}.
+ISA_COMMON = {ADD, SUB, AND, OR, MUL, ADDI, LW, SW, BEQ}.
 
-**Equivalence definition.** For a program P drawn from ISA_COMMON, the observable architectural state after P
+Equivalence is defined per program. For a program P drawn from ISA_COMMON, the observable architectural state after P
 completes is S(P) = (x0..x31, the 32-byte data window). A and B are *equivalent on P* if S_A(P) = S_B(P). Each
 core is also compared with a Python golden model (`golden/rv_model.py`), so every mismatch is attributed to the
 core that is wrong.
 
-**Environment constraints** (assumptions shared by all checks):
+Environment constraints (assumptions shared by all checks):
 
 | | constraint | reason |
 |---|---|---|
@@ -62,8 +58,6 @@ core that is wrong.
 | E5 | forward branches only (loop-free programs) | guarantees termination within a fixed cycle budget |
 | E6 | no interrupts or memory errors; A's memories accept every request with 1-cycle latency | common, simple memory behaviour |
 | E7 | no instruction byte equal to 0xFE or 0xFF | these bytes are B's loader markers (see D4) |
-
----
 
 ## 3. Methodology
 
@@ -84,64 +78,69 @@ core that is wrong.
 
 ### 3.2 Formal verification (`formal/`)
 
-**Leaf-level, exhaustive.**
+#### Leaf-level proofs
 
 * `alu_eq.v`: a miter of A's `riscv_alu` and B's `ALU` for {ADD, SUB, AND, OR}, proven with Yosys `sat` for all
   2^64 operand pairs.
 * `mul_eq.v`: A's real 2-stage `riscv_multiplier` (opcode MUL, operands presented in cycle 1) against B's `ALU`
-  in MUL mode, for **all 32-bit operands**, using yosys-smtbmc with z3.
+  in MUL mode, for all 32-bit operands, using yosys-smtbmc with z3.
   * A plain z3 run did not finish in 900 s. It had to prove that the low 32 bits of A's 65-bit product of
     zero-extended operands equal a 32-bit product.
   * The working flow first applies only equivalence-preserving Yosys rewrites (`opt`, `wreduce`). With the
     opcode fixed to MUL, these narrow A's product to its low 32 bits, and the proof then completes in under a
     second.
-  * The result does not depend on `wreduce`. With `opt` alone, A's multiplier is still 33×33→32, and the proof
+  * The result does not depend on `wreduce`. With `opt` alone, A's multiplier is still 33x33->32, and the proof
     also passes.
 
-**Whole-pipeline, on symbolic programs.** Each wrapper builds a short program whose fields are symbolic
+#### Whole-pipeline checks
+
+Each wrapper builds a short program whose fields are symbolic
 constants (`anyconst`). It runs that program through the real core interfaces and asserts that the value the
 program stores to address 0 equals the ISA specification.
 
 | template | program (symbolic fields in *italics*) | what it exercises |
 |---|---|---|
 | ALU, fixed registers (`formA`, `formB`) | `addi x1,`*i1*`; addi x2,`*i2*`; `*OP*` x3,x1,x2; sw x3,0` | data path; forwarding at distance 1 and 2 |
-| ALU, symbolic registers (`formR_*`) | as above, with *ra*, *rb*, *rd* ∈ x1..x31 | adds register aliasing (*ra*=*rb*, *rd*=*ra*, …) |
-| MUL integration (`formR_*` with `-DSMALLOPS`) | as above, including MUL, operands in [−8, 7] | MUL through the real pipeline, with registers, op and timing symbolic |
-| branch (`formBR_*`) | `addi x1,`*i1*`; addi x2,`*i2*`;` *gap* NOPs (0–3)`; beq x1,x2,+12; addi x5,7; addi x6,8; add x7,x5,x6; sw x7,0` | taken and not taken; RAW distance 1–4 into the branch |
-| load/store (`formT_LU_*`) | `addi `*ra*`,`*i1*`; sw `*ra*`,`*off*`; lw `*rb*`,`*off*`;` *gap*`; add `*rd*`,`*rb*`,`*rb*`; sw `*rd*`,0` | store→load through memory; load-use at gap 0–2 |
-| x0 (`formT_X0_*`) | `addi x0,x0,`*i1*`;` *gap*`; add `*rd*`,x0,x0; sw `*rd*`,0` | x0 stays 0, with read distance 1–4 |
+| ALU, symbolic registers (`formR_*`) | as above, with *ra*, *rb*, *rd* in x1..x31 | adds register aliasing (*ra*=*rb*, *rd*=*ra*, ...) |
+| MUL integration (`formR_*` with `-DSMALLOPS`) | as above, including MUL, operands in [-8, 7] | MUL through the real pipeline, with registers, op and timing symbolic |
+| branch (`formBR_*`) | `addi x1,`*i1*`; addi x2,`*i2*`;` *gap* NOPs (0-3)`; beq x1,x2,+12; addi x5,7; addi x6,8; add x7,x5,x6; sw x7,0` | taken and not taken; RAW distance 1-4 into the branch |
+| load/store (`formT_LU_*`) | `addi `*ra*`,`*i1*`; sw `*ra*`,`*off*`; lw `*rb*`,`*off*`;` *gap*`; add `*rd*`,`*rb*`,`*rb*`; sw `*rd*`,0` | store->load through memory; load-use at gap 0-2 |
+| x0 (`formT_X0_*`) | `addi x0,x0,`*i1*`;` *gap*`; add `*rd*`,x0,x0; sw `*rd*`,0` | x0 stays 0, with read distance 1-4 |
 
-* **DUT-A** is connected through its real `mem_i_*`/`mem_d_*` handshakes, with an 8-word data RAM in the
+* DUT-A is connected through its real `mem_i_*`/`mem_d_*` handshakes, with an 8-word data RAM in the
   wrapper. Caches and MMU are disabled by parameters (`SUPPORT_MMU=0`, `SUPPORT_SUPER=0`).
-* **DUT-B** is verified with **no abstraction of its fetch path**. The wrapper feeds the serial byte stream into
+* DUT-B is verified with no abstraction of its fetch path. The wrapper feeds the serial byte stream into
   `instr_i`, and reads the result back through B's own observation port (`DataOrReg`/`address`/`vout_addr`).
 
-**Exhaustiveness of the template checks.** Each template asserts at one fixed cycle, and apart from the
+#### How complete a template check is
+
+Each template asserts at one fixed cycle, and apart from the
 `anyconst` symbols the wrappers have no free inputs. A BMC run whose depth reaches that cycle therefore covers
-*every* behaviour of the template. So "PASSED (bounded)" means the property is proven for all values of the
-symbolic fields of that program shape. The limitation is which program shapes are covered, not the depth.
+every behaviour of the template. A "PASSED (bounded)" result is therefore a proof for all values of the
+symbolic fields of that program shape. Coverage is limited by which program shapes exist, since the depth is
+always enough.
 
-**Engines.**
+#### Engines
 
-* **Main engine:** ABC `bmc3` on an AIGER export (`run_abc.sh`: `fold; strash; bmc3`). This is the engine
+* Main engine: ABC `bmc3` on an AIGER export (`run_abc.sh`: `fold; strash; bmc3`). This is the engine
   SymbiYosys uses for `abc bmc3`. SymbiYosys itself was not installed; plain Yosys provides everything needed.
-* **Second engine:** yosys-smtbmc with z3 (`run_one.sh`). On every B job z3 could finish, it agreed with ABC
+* Second engine: yosys-smtbmc with z3 (`run_one.sh`). On every B job z3 could finish, it agreed with ABC
   (`evidence/z3_crosscheck_B.txt`).
 
-**Validity checks built into the suite.**
+#### Checks on the checks
 
-* Every passing check has a **negative control**: the same check with a deliberately wrong specification. It
+* Every passing check has a negative control: the same check with a deliberately wrong specification. It
   must fail, which shows the assertion is reachable and the check is not vacuous.
-* Two **sanity checks** on the AIGER flow:
+* Two sanity checks on the AIGER flow:
   * An assertion `i1 == 0` must fail, which shows the symbolic constants are free and not zero-initialised.
   * `i1` must never change, which shows they really are constant.
 * `run_suite.sh` records the expected outcome of every job and flags any mismatch automatically.
 
 ### 3.3 Modelling B exactly (negedge register file)
 
-B writes its register file on the **negative** clock edge, so a value written back in a cycle is readable in the
+B writes its register file on the negative clock edge, so a value written back in a cycle is readable in the
 second half of that same cycle. A single-clock BMC model treats this negedge flop like a posedge flop, which
-delays every register write by one cycle. In our first B runs this produced a **spurious counterexample**: a BEQ
+delays every register write by one cycle. In our first B runs this produced a spurious counterexample: a BEQ
 at RAW distance 3 that simulation, which is exact, showed to be correct.
 
 All B formal runs therefore use an explicit clock (`always @($global_clock) clk <= !clk;`) and Yosys
@@ -151,15 +150,13 @@ found. DUT-A has no negedge logic, so its standard `async2sync`/`dffunmap` flow 
 
 ### 3.4 Root-cause confirmation and attribution
 
-`harness/make_fixed_B.py` builds a copy of B in `build/` with up to four minimal fixes (F1–F4, §5). The original
+`harness/make_fixed_B.py` builds a copy of B in `build/` with up to four minimal fixes (F1-F4, section 5). The original
 sources are never touched. Two analyses use these copies:
 
-* **Confirmation.** The fully patched core (Bfix) must match the golden model on every program and pass every
+* Confirmation: the fully patched core (Bfix) must match the golden model on every program and pass every
   formal check that the original fails.
-* **Attribution** (`harness/attribute.py`). Every failing program is re-run on the partial-fix variants F1, F2,
-  F2+F3, F2+F3+F4 and F1–F4. The first variant that passes names the divergences the program needs to fail.
-
----
+* Attribution (`harness/attribute.py`): every failing program is re-run on the partial-fix variants F1, F2,
+  F2+F3, F2+F3+F4 and F1-F4. The first variant that passes names the divergences the program needs to fail.
 
 ## 4. Results
 
@@ -170,9 +167,9 @@ sources are never touched. Two analyses use these copies:
 | biased (hazard-heavy) | 3,200 | 3,200 (100%) | 2,452 (76.6%) | 2,452 (76.6%) | 3,200 (100%) |
 | unbiased registers | 1,000 | 1,000 (100%) | 914 (91.4%) | 914 (91.4%) | 1,000 (100%) |
 | x0 writes allowed | 1,000 | 1,000 (100%) | 665 (66.5%) | 665 (66.5%) | 1,000 (100%) |
-| **total** | **5,200** | **5,200 (100%)** | **4,031 (77.5%)** | **4,031 (77.5%)** | **5,200 (100%)** |
+| total | 5,200 | 5,200 (100%) | 4,031 (77.5%) | 4,031 (77.5%) | 5,200 (100%) |
 
-A matches the golden model on every program, so every A ≠ B case is a deviation of B.
+A matches the golden model on every program, so every A != B case is a deviation of B.
 
 ### 4.2 Root-cause attribution of all 1,169 B failures
 
@@ -183,7 +180,7 @@ A matches the golden model on every program, so every A ≠ B case is a deviatio
 | D2 + D3 | 159 | 6 | 39 | 204 |
 | D2 + D3 + D6 | 176 | 17 | 40 | 233 |
 | D1 together with branch divergences | 0 | 0 | 42 | 42 |
-| **unexplained** | **0** | **0** | **0** | **0** |
+| unexplained | 0 | 0 | 0 | 0 |
 
 Every failing program contains a BEQ or an x0 write (0 exceptions among 1,169). So in every simulation, B's ALU,
 forwarding, load/store and load-use logic agree with the ISA and with A.
@@ -192,25 +189,27 @@ forwarding, load/store and load-use logic agree with the ISA and with A.
 
 | check | DUT-A | DUT-B | patched B |
 |---|---|---|---|
-| ALU, fixed registers | proven | proven | — |
+| ALU, fixed registers | proven | proven | n/a |
 | ALU, symbolic registers | proven | proven | proven |
-| MUL integration (operands in [−8, 7]) | proven | proven | — |
-| branch, all cases | proven | **counterexample** | proven |
-| — equal operands, RAW distance ≥ 3 | | proven | |
-| — equal operands, RAW distance 1–2 | | **counterexample (D3)** | |
-| — unequal operands | | **counterexample (D2)** | |
+| MUL integration (operands in [-8, 7]) | proven | proven | n/a |
+| branch, all cases | proven | counterexample | proven |
+| branch, equal operands, RAW distance >= 3 | | proven | |
+| branch, equal operands, RAW distance 1-2 | | counterexample (D3) | |
+| branch, unequal operands | | counterexample (D2) | |
 | load/store and load-use | proven | proven | proven |
-| x0 stays zero | proven | **counterexample (D1)** | proven |
-| ALU, leaf level, all 2^64 inputs | proven, A ≡ B | | |
-| MUL, leaf level, all 32-bit operands | proven, A ≡ B | | |
-| full 32-bit MUL inside the whole pipeline | inconclusive (time limit) | inconclusive (time limit) | — |
+| x0 stays zero | proven | counterexample (D1) | proven |
+| ALU, leaf level, all 2^64 inputs | proven, A = B | | |
+| MUL, leaf level, all 32-bit operands | proven, A = B | | |
+| full 32-bit MUL inside the whole pipeline | inconclusive (time limit) | inconclusive (time limit) | n/a |
 
 * Every "proven" entry has a negative control that fails, and both anyconst sanity checks behave as required.
-* Each job takes 19–267 s with ABC. The four full-MUL jobs stop at their 1,800 s limit.
-* A and B are each proven against **the same specification formula** in each template. So A ≡ B follows for
+* Each job takes 19-267 s with ABC. The four full-MUL jobs stop at their 1,800 s limit.
+* A and B are each proven against the same specification formula in each template. So A = B follows for
   every template where both cores pass.
 
-**Example (branch, D2).** This instance of the branch template has `i1 = 0x100`, `i2 = 0x80` and gap 3, so there
+#### Example counterexample (D2)
+
+This instance of the branch template has `i1 = 0x100`, `i2 = 0x80` and gap 3, so there
 is no hazard.
 
 * The specification and A store 15: the branch is not taken.
@@ -219,23 +218,23 @@ is no hazard.
 
 Confirmed in simulation with `harness/replay.py --brcex 0x100 0x80 3`.
 
----
-
 ## 5. Divergence catalogue (DUT-B)
 
 | ID | behaviour | evidence | RTL cause | fix (patched copy only) |
 |---|---|---|---|---|
-| **D1** | x0 is writable: `addi x0,x0,5` makes x0 = 5, and later reads of x0 (including as a base address) see the corrupted value | probe X0_WRITE; formal x0 counterexample; 166 of the x0-campaign failures need F1 | `Registers.v`: the write enable is not qualified with `RDaddr_i != 0` | F1: `if (RegWrite_i && RDaddr_i != 5'd0)` |
-| **D2** | BEQ always redirects the PC. When the operands differ, the instruction after the BEQ still executes and the PC then jumps to the target, so a not-taken branch behaves like a taken branch with a delay slot | probes BR_NE_*; formal counterexample (unequal operands); 1,003 failing programs are fixed by fix sets containing F2 alone or with F3/F4 | `CPU.v`: `pcSelect.select_i` is `isBranch` instead of `PC_Branch_Select` | F2: select with `PC_Branch_Select` |
-| **D3** | No operand forwarding into the ID-stage branch compare. If a source register is written by an instruction 1 or 2 ahead, or by a LW directly ahead, the compare uses the stale value | probes BR_*_raw_d1/d2 and BR_EQ_lw_d1; formal counterexample (equal operands, distance 1–2) | `CPU.v`: `RegEqual` compares the register-file outputs directly | F3: stall a BEQ in ID while ID/EX or EX/MEM will write one of its sources |
-| **D4** | Instruction bytes 0xFE/0xFF corrupt the program load, e.g. `addi x1,x0,-1` (top byte 0xFF) | probe LOADER_FF_BYTE | loader marker decoding (`CPU.v`, `Instruction_Memory.v`) | none: a protocol limitation, handled by constraint E7 |
-| **D5** | The load-use hazard unit is miswired and stalls one cycle after **every** load, whether or not the next instruction depends on it | code inspection; performance only, not functionally observable, not measured | `CPU.v`: `HazradDetect.ID_EXrd_i` is driven by `IF_ID_inst_o[19:15]` (the ID stage's own rs1) instead of the ID/EX destination | not needed functionally |
-| **D6** | A BEQ that is stalled resolves anyway. The redirect is lost because the PC is held; the IF/ID flush deletes the branch; and IF/ID loads the *next* instruction's PC and offset while holding the branch. Because of D5, this hits any BEQ directly after any LW | probes BR_*_after_lw_indep; 233 failing programs need F4 | `CPU.v`: branch resolution is not gated by the stall. `IF_ID.v`: on a stall only `inst_o` is held, while `pc_o`/`pcIm_o` keep updating | F4: gate branch resolution with the stall; hold `pc_o`/`pcIm_o` on a stall |
+| D1 | x0 is writable: `addi x0,x0,5` makes x0 = 5, and later reads of x0 (including as a base address) see the corrupted value | probe X0_WRITE; formal x0 counterexample; 166 of the x0-campaign failures need F1 | `Registers.v`: the write enable is not qualified with `RDaddr_i != 0` | F1: `if (RegWrite_i && RDaddr_i != 5'd0)` |
+| D2 | BEQ always redirects the PC. When the operands differ, the instruction after the BEQ still executes and the PC then jumps to the target, so a not-taken branch behaves like a taken branch with a delay slot | probes BR_NE_*; formal counterexample (unequal operands); 1,003 failing programs are fixed by fix sets containing F2 alone or with F3/F4 | `CPU.v`: `pcSelect.select_i` is `isBranch` instead of `PC_Branch_Select` | F2: select with `PC_Branch_Select` |
+| D3 | No operand forwarding into the ID-stage branch compare. If a source register is written by an instruction 1 or 2 ahead, or by a LW directly ahead, the compare uses the stale value | probes BR_*_raw_d1/d2 and BR_EQ_lw_d1; formal counterexample (equal operands, distance 1-2) | `CPU.v`: `RegEqual` compares the register-file outputs directly | F3: stall a BEQ in ID while ID/EX or EX/MEM will write one of its sources |
+| D4 | Instruction bytes 0xFE/0xFF corrupt the program load, e.g. `addi x1,x0,-1` (top byte 0xFF) | probe LOADER_FF_BYTE | loader marker decoding (`CPU.v`, `Instruction_Memory.v`) | none: a protocol limitation, handled by constraint E7 |
+| D5 | The load-use hazard unit is miswired and stalls one cycle after every load, whether or not the next instruction depends on it | code inspection; performance only, not functionally observable, not measured | `CPU.v`: `HazradDetect.ID_EXrd_i` is driven by `IF_ID_inst_o[19:15]` (the ID stage's own rs1) instead of the ID/EX destination | not needed functionally |
+| D6 | A BEQ that is stalled resolves anyway. The redirect is lost because the PC is held; the IF/ID flush deletes the branch; and IF/ID loads the next instruction's PC and offset while holding the branch. Because of D5, this hits any BEQ directly after any LW | probes BR_*_after_lw_indep; 233 failing programs need F4 | `CPU.v`: branch resolution is not gated by the stall. `IF_ID.v`: on a stall only `inst_o` is held, while `pc_o`/`pcIm_o` keep updating | F4: gate branch resolution with the stall; hold `pc_o`/`pcIm_o` on a stall |
 
-With only F1–F4 applied (`build/jasonlin_fixed`, generated), the core matches the golden model on all 5,200
+With only F1-F4 applied (`build/jasonlin_fixed`, generated), the core matches the golden model on all 5,200
 programs and on every directed probe except D4. It also passes the formal branch, x0, load/store and ALU checks.
 
-**Checked against upstream.** The copy used is identical to upstream `master` at commit `7904e6a` ("Chip tested
+#### Checked against upstream
+
+The copy used is identical to upstream `master` at commit `7904e6a` ("Chip tested
 successfully"), which is the latest commit. Every RTL line cited above is present there:
 
 | divergence | file:line in upstream `master` |
@@ -243,18 +242,20 @@ successfully"), which is the latest commit. Every RTL line cited above is presen
 | D1 | `Registers.v:49` |
 | D2 | `CPU.v:228` |
 | D3 | `CPU.v:136` |
-| D5 | `CPU.v:385–387` |
-| D6 | `IF_ID.v:34–37`, `CPU.v:236,284` |
+| D5 | `CPU.v:385-387` |
+| D6 | `IF_ID.v:34-37`, `CPU.v:236,284` |
 
 The only other upstream branch, `mismochi-pre-APR` (pull request #1), differs only in the output display mux. Its
 register file, IF/ID stage and hazard unit are identical, so it has the same divergences.
 
-**Why B passes its own test.** The vendor test program (`dat/instruction2.txt`) contains a loop. Its exit BEQ
+#### Why B passes its own test
+
+The vendor test program (`dat/instruction2.txt`) contains a loop. Its exit BEQ
 (`beq x16,x8,8`) is followed directly by an unconditional back-branch (`beq x0,x0,-24`).
 
 * When the exit condition is false, D2 makes B jump to the exit target anyway, but it also executes the next
-  instruction. That instruction is the back-branch, which redirects into the loop again, so the result is
-  correct by coincidence.
+  instruction. That instruction is the back-branch, which redirects into the loop again, so the result
+  happens to be correct.
 * The branch operands are written five instructions earlier (so D3 is not triggered), and the program never
   writes x0 (so D1 is not triggered).
 
@@ -262,24 +263,22 @@ Inserting one NOP before the back-branch gives a semantically identical program.
 after the first iteration (x16 = 14 instead of 0), while A and the patched core stay correct.
 Reproduce with `python3 harness/vendor_check.py`.
 
----
-
 ## 6. Problems found during the work, and how they were resolved
 
 The methodology caught several mistakes in the verification setup. Each was fixed, and everything it affected was
 re-run.
 
-1. **Instruction-memory wrap-around in A's testbench.** Fetches past 1 KB wrapped around and re-ran the program,
+1. Instruction-memory wrap-around in A's testbench. Fetches past 1 KB wrapped around and re-ran the program,
    giving 43 false A failures in the first run. Fetches past the end now return NOPs, and A has matched the golden
    model on every program since.
-2. **B's loader-reserved bytes (D4).** The first random programs contained immediates such as −1, which B's
+2. B's loader-reserved bytes (D4). The first random programs contained immediates such as -1, which B's
    loader cannot carry. This led to constraint E7 and the generator filter.
-3. **A spurious formal counterexample** caused by single-edge modelling of B's negedge register file (§3.3). All
+3. A spurious formal counterexample caused by single-edge modelling of B's negedge register file (section 3.3). All
    B formal results were discarded and redone with `clk2fflogic`.
-4. **Solver capacity.** z3 did not finish B checks deeper than about 100 half-cycles within an hour. The
+4. Solver capacity. z3 did not finish B checks deeper than about 100 half-cycles within an hour. The
    Boolector in apt (version 1.5, from 2012) cannot read the SMT-LIB2 these tools produce. Switching to ABC `bmc3`
    brought these checks down to seconds or minutes, and agreement with z3 was checked wherever z3 finished.
-5. **Template errors caught by the expected-outcome check:**
+5. Template errors caught by the expected-outcome check:
    * The load/store template first required only some of its words to be loadable (E7). A symbolic `rb = 31`
      encodes a 0xFF byte.
    * A branch negative control was ineffective when operands were forced equal.
@@ -287,32 +286,26 @@ re-run.
 
    Each was fixed, confirmed in simulation where relevant, and re-run.
 
----
-
 ## 7. MUL
 
-* **Datapath:** proven equal for all 32-bit operands at leaf level, with A's real pipelined multiplier against
+* Datapath: proven equal for all 32-bit operands at leaf level, with A's real pipelined multiplier against
   B's ALU.
-* **Integration:** proven through both whole pipelines, with registers, op and timing symbolic, for operands in
-  [−8, 7]. On B, operands −8..−1 encode as 0xFF bytes, so constraint E7 limits the B check to 0..7.
-* **Simulation:** MUL appears throughout the 5,200 random programs.
-* **Full 32-bit MUL inside the complete pipeline** was attempted in every suite run and stays inconclusive: ABC and
+* Integration: proven through both whole pipelines, with registers, op and timing symbolic, for operands in
+  [-8, 7]. On B, operands -8..-1 encode as 0xFF bytes, so constraint E7 limits the B check to 0..7.
+* Simulation: MUL appears throughout the 5,200 random programs.
+* Full 32-bit MUL inside the complete pipeline was attempted in every suite run and stays inconclusive: ABC and
   z3 both reach their time limits. The leaf proof and the integration proof together cover the MUL result and its
   path through each pipeline. They are not a single end-to-end proof for full-width operands.
 
----
-
 ## 8. Limitations
 
-* The formal checks cover the program shapes listed in §3.2, two to ten instructions with symbolic fields. They do
+* The formal checks cover the program shapes listed in section 3.2, two to ten instructions with symbolic fields. They do
   not prove equivalence for every program. General programs are covered by simulation, which is not exhaustive.
-* All results hold under constraints E1–E7. Misaligned accesses, out-of-window addresses, loops and interrupts are
+* All results hold under constraints E1-E7. Misaligned accesses, out-of-window addresses, loops and interrupts are
   not covered.
 * For DUT-A, the memory interfaces are modelled as always-accept with 1-cycle latency. Back-pressure and memory
   errors are not exercised.
 * D5 is reported from code inspection only; its cycle cost was not measured.
-
----
 
 ## 9. Deviations from the plan ([PLAN.md](PLAN.md))
 
@@ -320,8 +313,6 @@ re-run.
 * The main formal engine is ABC `bmc3`. Yosys `sat -seq` ran out of memory on B, and z3 was too slow at B's depth.
 * B's negedge register file needed the two-edge `clk2fflogic` model, which the plan did not anticipate.
 * Root-cause confirmation with patched copies of B, and the attribution analysis, were added beyond the plan.
-
----
 
 ## 10. Reproduction
 
@@ -331,8 +322,6 @@ bash run_all.sh       # build, probes, 5,200-program campaigns, attribution, 42-
 
 Requirements and individual commands are in [README.md](README.md). The optional z3 cross-check is
 `formal/run_z3_crosscheck.sh`.
-
----
 
 ## 11. Contributions
 

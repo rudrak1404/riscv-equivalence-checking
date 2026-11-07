@@ -1,5 +1,5 @@
 #!/bin/bash
-# Reproduce EVERYTHING from scratch (WSL/Linux): build, directed probes, random campaigns, root-cause attribution,
+# Reproduce everything from scratch (WSL/Linux): build, directed probes, random campaigns, root-cause attribution,
 # formal suite, summary.  Takes ~1.5 h on 16 cores.   usage: bash run_all.sh   env: P (parallel formal jobs)
 set -u
 D="$(cd "$(dirname "$0")" && pwd)"; cd $D

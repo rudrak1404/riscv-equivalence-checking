@@ -1,4 +1,4 @@
-// L2b: bounded formal check of DUT-B pipeline through its REAL serial loader (no abstraction of the fetch path).
+// L2b: bounded formal check of DUT-B pipeline through its real serial loader (no abstraction of the fetch path).
 // Symbolic program: addi x1,x0,i1 ; addi x2,x0,i2 ; OP x3,x1,x2 ; sw x3,0(x0) ; nops.
 // Property: after drain, dmem word 0 == spec(OP, sext(i1), sext(i2)).
 module formB();

@@ -3,7 +3,7 @@
 # usage: run_one.sh <top> <A|B> <depth> [solver]
 #   env: DEFS (verilog defines), TAG (output suffix), BSRC (alternative B source dir), TMO (seconds)
 #   A: single-edge design -> async2sync; dffunmap (exact).  depth in cycles.
-#   B: negedge register file -> explicit $global_clock + clk2fflogic (exact). depth in HALF-CYCLE steps.
+#   B: negedge register file -> explicit $global_clock + clk2fflogic (exact). depth in half-cycle steps.
 D="$(cd "$(dirname "$0")/.." && pwd)"; TOP=$1; C=$2; N=$3; S=${4:-z3}; O=$D/build/${TOP}${TAG}
 [ -n "$TOP" ] && [ -n "$C" ] && [ -n "$N" ] || { echo "usage: run_one.sh <top> <A|B> <depth> [solver]"; exit 2; }
 mkdir -p $D/build; ulimit -v 9000000

@@ -1,4 +1,4 @@
-// L2a: MUL equivalence for ALL 32-bit operand pairs: A's pipelined riscv_multiplier (MUL, low 32 bits)
+// L2a: MUL equivalence for all 32-bit operand pairs: A's pipelined riscv_multiplier (MUL, low 32 bits)
 // vs B's ALU in MUL mode (ALUCtrl=3'b110). A: operands presented in cycle 1, result after the 1st clock edge pair (2-stage).
 module mul_eq(input clk);
   (* anyconst *) wire [31:0] a;

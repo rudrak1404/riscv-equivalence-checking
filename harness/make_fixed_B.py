@@ -9,7 +9,7 @@ divergences fully explain B's behaviour (on the tested space). The original sour
                          one of its source registers; MEM/WB needs no stall (regfile writes on negedge).
   F4 (D6)  CPU.v,IF_ID.v: a BEQ must not resolve while the front end is stalled, and IF/ID must hold pc_o/pcIm_o
                          together with inst_o on a stall (otherwise a stalled BEQ loses its redirect or computes
-                         its target from the NEXT instruction's PC/offset).
+                         its target from the next instruction's PC/offset).
 """
 import os, shutil, sys
 
