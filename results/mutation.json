@@ -1,0 +1,3268 @@
+[
+ {
+  "id": 0,
+  "site": null,
+  "mutated": "",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 1,
+  "site": {
+   "file": "riscv_lsu.v",
+   "line": 152,
+   "op": "LCR||",
+   "col": 70,
+   "len": 2,
+   "rep": "&&",
+   "orig": "((opcode_opcode_i & `INST_LBU_MASK) == `INST_LBU) ||"
+  },
+  "mutated": "((opcode_opcode_i & `INST_LBU_MASK) == `INST_LBU) &&",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 2,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 108,
+   "op": "LCR||",
+   "col": 78,
+   "len": 2,
+   "rep": "&&",
+   "orig": "((opcode_i & `INST_CSRRCI_MASK) == `INST_CSRRCI)          ||"
+  },
+  "mutated": "((opcode_i & `INST_CSRRCI_MASK) == `INST_CSRRCI)          &&",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 3,
+  "site": {
+   "file": "riscv_fetch.v",
+   "line": 198,
+   "op": "UOI~",
+   "col": 21,
+   "len": 1,
+   "rep": "",
+   "orig": "else if (branch_w && ~stall_w)"
+  },
+  "mutated": "else if (branch_w && stall_w)",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 4,
+  "site": {
+   "file": "riscv_fetch.v",
+   "line": 248,
+   "op": "CST10",
+   "col": 21,
+   "len": 4,
+   "rep": "1'b0",
+   "orig": "skid_valid_q  <= 1'b1;"
+  },
+  "mutated": "skid_valid_q  <= 1'b0;",
+  "sim": {
+   "test": "BR_EQ_lw_d1",
+   "diff": [
+    "x5:00000007!=00000000",
+    "x6:00000008!=00000000"
+   ]
+  },
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "DETECTED",
+   "branch": "pass",
+   "loadstore": "DETECTED",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": true,
+  "sim_detected": true,
+  "status": "killed"
+ },
+ {
+  "id": 5,
+  "site": {
+   "file": "riscv_issue.v",
+   "line": 491,
+   "op": "ROR==",
+   "col": 23,
+   "len": 2,
+   "rep": "!=",
+   "orig": "if (issue_rb_idx_w == 5'b0)"
+  },
+  "mutated": "if (issue_rb_idx_w != 5'b0)",
+  "sim": {
+   "test": "BR_EQ_settled",
+   "diff": [
+    "x5:00000007!=00000000",
+    "x6:00000008!=00000000"
+   ]
+  },
+  "formal": {
+   "alu_sym_regs": "DETECTED",
+   "mul_integration": "DETECTED",
+   "branch": "DETECTED",
+   "loadstore": "DETECTED",
+   "x0": "pass",
+   "regfile": "DETECTED"
+  },
+  "formal_detected": true,
+  "sim_detected": true,
+  "status": "killed"
+ },
+ {
+  "id": 6,
+  "site": {
+   "file": "riscv_multiplier.v",
+   "line": 97,
+   "op": "BOR&|",
+   "col": 24,
+   "len": 3,
+   "rep": " | ",
+   "orig": "if ((opcode_opcode_i & `INST_MULHSU_MASK) == `INST_MULHSU)"
+  },
+  "mutated": "if ((opcode_opcode_i | `INST_MULHSU_MASK) == `INST_MULHSU)",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 7,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 179,
+   "op": "LCR||",
+   "col": 66,
+   "len": 2,
+   "rep": "&&",
+   "orig": "((opcode_i & `INST_ADD_MASK) == `INST_ADD)    ||"
+  },
+  "mutated": "((opcode_i & `INST_ADD_MASK) == `INST_ADD)    &&",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 8,
+  "site": {
+   "file": "riscv_pipe_ctrl.v",
+   "line": 422,
+   "op": "BOR&|",
+   "col": 36,
+   "len": 3,
+   "rep": " | ",
+   "orig": "ctrl_wb_q       <= ctrl_e2_q & ~(1 << `PCINFO_RD_VALID);"
+  },
+  "mutated": "ctrl_wb_q       <= ctrl_e2_q | ~(1 << `PCINFO_RD_VALID);",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 9,
+  "site": {
+   "file": "riscv_fetch.v",
+   "line": 94,
+   "op": "UOI!",
+   "col": 64,
+   "len": 1,
+   "rep": "",
+   "orig": "wire        stall_w       = !fetch_accept_i || icache_busy_w || !icache_accept_i;"
+  },
+  "mutated": "wire        stall_w       = !fetch_accept_i || icache_busy_w || icache_accept_i;",
+  "sim": {
+   "test": "BR_NE_settled",
+   "diff": [
+    "x1:00000000!=00000001",
+    "x5:00000000!=00000007",
+    "x6:00000000!=00000008"
+   ]
+  },
+  "formal": {
+   "alu_sym_regs": "DETECTED",
+   "mul_integration": "DETECTED",
+   "branch": "DETECTED",
+   "loadstore": "DETECTED",
+   "x0": "DETECTED",
+   "regfile": "DETECTED"
+  },
+  "formal_detected": true,
+  "sim_detected": true,
+  "status": "killed"
+ },
+ {
+  "id": 10,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 194,
+   "op": "BOR&|",
+   "col": 30,
+   "len": 3,
+   "rep": " | ",
+   "orig": "((opcode_i & `INST_LHU_MASK) == `INST_LHU) ||"
+  },
+  "mutated": "((opcode_i | `INST_LHU_MASK) == `INST_LHU) ||",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 11,
+  "site": {
+   "file": "riscv_regfile.v",
+   "line": 216,
+   "op": "ROR==",
+   "col": 23,
+   "len": 2,
+   "rep": "!=",
+   "orig": "if      (rd0_i == 5'd16) reg_r16_q <= rd0_value_i;"
+  },
+  "mutated": "if      (rd0_i != 5'd16) reg_r16_q <= rd0_value_i;",
+  "sim": {
+   "test": "rand10000u",
+   "diff": [
+    "x16:00000000!=000007ff"
+   ]
+  },
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "DETECTED"
+  },
+  "formal_detected": true,
+  "sim_detected": true,
+  "status": "killed"
+ },
+ {
+  "id": 12,
+  "site": {
+   "file": "riscv_alu.v",
+   "line": 102,
+   "op": "CST10",
+   "col": 30,
+   "len": 4,
+   "rep": "1'b0",
+   "orig": "if (alu_b_i[1] == 1'b1)"
+  },
+  "mutated": "if (alu_b_i[1] == 1'b0)",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 13,
+  "site": {
+   "file": "riscv_issue.v",
+   "line": 354,
+   "op": "CST01",
+   "col": 21,
+   "len": 4,
+   "rep": "1'b1",
+   "orig": "csr_pending_q <= 1'b0;"
+  },
+  "mutated": "csr_pending_q <= 1'b1;",
+  "sim": {
+   "test": "BR_NE_settled",
+   "diff": [
+    "x1:00000000!=00000001",
+    "x5:00000000!=00000007",
+    "x6:00000000!=00000008"
+   ]
+  },
+  "formal": {
+   "alu_sym_regs": "DETECTED",
+   "mul_integration": "DETECTED",
+   "branch": "DETECTED",
+   "loadstore": "DETECTED",
+   "x0": "DETECTED",
+   "regfile": "DETECTED"
+  },
+  "formal_detected": true,
+  "sim_detected": true,
+  "status": "killed"
+ },
+ {
+  "id": 14,
+  "site": {
+   "file": "riscv_lsu.v",
+   "line": 130,
+   "op": "LCR||",
+   "col": 26,
+   "len": 2,
+   "rep": "&&",
+   "orig": "else if (complete_ok_e2_w || complete_err_e2_w)"
+  },
+  "mutated": "else if (complete_ok_e2_w && complete_err_e2_w)",
+  "sim": {
+   "test": "BR_EQ_lw_d1",
+   "diff": [
+    "x7:00000000!=00000009"
+   ]
+  },
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "DETECTED",
+   "x0": "pass",
+   "regfile": "DETECTED"
+  },
+  "formal_detected": true,
+  "sim_detected": true,
+  "status": "killed"
+ },
+ {
+  "id": 15,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 86,
+   "op": "LCR||",
+   "col": 78,
+   "len": 2,
+   "rep": "&&",
+   "orig": "((opcode_i & `INST_BNE_MASK) == `INST_BNE)                ||"
+  },
+  "mutated": "((opcode_i & `INST_BNE_MASK) == `INST_BNE)                &&",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 16,
+  "site": {
+   "file": "riscv_issue.v",
+   "line": 418,
+   "op": "UOI~",
+   "col": 66,
+   "len": 1,
+   "rep": "",
+   "orig": "assign fetch_accept_o       = opcode_valid_w ? (opcode_accept_r & ~take_interrupt_i) : 1'b1;"
+  },
+  "mutated": "assign fetch_accept_o       = opcode_valid_w ? (opcode_accept_r & take_interrupt_i) : 1'b1;",
+  "sim": {
+   "test": "BR_NE_settled",
+   "diff": [
+    "x5:00000000!=00000007",
+    "x6:00000000!=00000008",
+    "x7:00000000!=00000009"
+   ]
+  },
+  "formal": {
+   "alu_sym_regs": "DETECTED",
+   "mul_integration": "DETECTED",
+   "branch": "DETECTED",
+   "loadstore": "DETECTED",
+   "x0": "DETECTED",
+   "regfile": "DETECTED"
+  },
+  "formal_detected": true,
+  "sim_detected": true,
+  "status": "killed"
+ },
+ {
+  "id": 17,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 201,
+   "op": "BOR&|",
+   "col": 30,
+   "len": 3,
+   "rep": " | ",
+   "orig": "((opcode_i & `INST_JALR_MASK) == `INST_JALR) ||"
+  },
+  "mutated": "((opcode_i | `INST_JALR_MASK) == `INST_JALR) ||",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 18,
+  "site": {
+   "file": "riscv_alu.v",
+   "line": 148,
+   "op": "CST10",
+   "col": 30,
+   "len": 4,
+   "rep": "1'b0",
+   "orig": "if (alu_b_i[3] == 1'b1)"
+  },
+  "mutated": "if (alu_b_i[3] == 1'b0)",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 19,
+  "site": {
+   "file": "riscv_fetch.v",
+   "line": 94,
+   "op": "UOI!",
+   "col": 28,
+   "len": 1,
+   "rep": "",
+   "orig": "wire        stall_w       = !fetch_accept_i || icache_busy_w || !icache_accept_i;"
+  },
+  "mutated": "wire        stall_w       = fetch_accept_i || icache_busy_w || !icache_accept_i;",
+  "sim": {
+   "test": "BR_NE_settled",
+   "diff": [
+    "x1:00000000!=00000001",
+    "x5:00000000!=00000007",
+    "x6:00000000!=00000008"
+   ]
+  },
+  "formal": {
+   "alu_sym_regs": "DETECTED",
+   "mul_integration": "DETECTED",
+   "branch": "DETECTED",
+   "loadstore": "DETECTED",
+   "x0": "DETECTED",
+   "regfile": "DETECTED"
+  },
+  "formal_detected": true,
+  "sim_detected": true,
+  "status": "killed"
+ },
+ {
+  "id": 20,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 104,
+   "op": "BOR&|",
+   "col": 30,
+   "len": 3,
+   "rep": " | ",
+   "orig": "((opcode_i & `INST_CSRRS_MASK) == `INST_CSRRS)            ||"
+  },
+  "mutated": "((opcode_i | `INST_CSRRS_MASK) == `INST_CSRRS)            ||",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 21,
+  "site": {
+   "file": "riscv_lsu.v",
+   "line": 500,
+   "op": "AOR+-",
+   "col": 35,
+   "len": 3,
+   "rep": " - ",
+   "orig": "wr_ptr_q        <= wr_ptr_q + 1;"
+  },
+  "mutated": "wr_ptr_q        <= wr_ptr_q - 1;",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 22,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 162,
+   "op": "ROR==",
+   "col": 51,
+   "len": 2,
+   "rep": "!=",
+   "orig": "((opcode_i & `INST_CSRRS_MASK) == `INST_CSRRS)   ||"
+  },
+  "mutated": "((opcode_i & `INST_CSRRS_MASK) != `INST_CSRRS)   ||",
+  "sim": {
+   "test": "rand12",
+   "diff": [
+    "x3:00000000!=ffffe000",
+    "x4:00000000!=00000004"
+   ]
+  },
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "DETECTED"
+  },
+  "formal_detected": true,
+  "sim_detected": true,
+  "status": "killed"
+ },
+ {
+  "id": 23,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 62,
+   "op": "LCR||",
+   "col": 78,
+   "len": 2,
+   "rep": "&&",
+   "orig": "~(((opcode_i & `INST_ANDI_MASK) == `INST_ANDI)             ||"
+  },
+  "mutated": "~(((opcode_i & `INST_ANDI_MASK) == `INST_ANDI)             &&",
+  "sim": {
+   "test": "BR_NE_settled",
+   "diff": [
+    "x1:00000000!=00000001",
+    "x5:00000000!=00000007",
+    "x6:00000000!=00000008"
+   ]
+  },
+  "formal": {
+   "alu_sym_regs": "DETECTED",
+   "mul_integration": "DETECTED",
+   "branch": "DETECTED",
+   "loadstore": "DETECTED",
+   "x0": "DETECTED",
+   "regfile": "DETECTED"
+  },
+  "formal_detected": true,
+  "sim_detected": true,
+  "status": "killed"
+ },
+ {
+  "id": 24,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 128,
+   "op": "LCR||",
+   "col": 69,
+   "len": 2,
+   "rep": "&&",
+   "orig": "((opcode_i & `INST_ADDI_MASK) == `INST_ADDI)     ||"
+  },
+  "mutated": "((opcode_i & `INST_ADDI_MASK) == `INST_ADDI)     &&",
+  "sim": {
+   "test": "BR_NE_settled",
+   "diff": [
+    "x1:00000000!=00000001",
+    "x5:00000000!=00000007",
+    "x6:00000000!=00000008"
+   ]
+  },
+  "formal": {
+   "alu_sym_regs": "DETECTED",
+   "mul_integration": "DETECTED",
+   "branch": "DETECTED",
+   "loadstore": "DETECTED",
+   "x0": "pass",
+   "regfile": "DETECTED"
+  },
+  "formal_detected": true,
+  "sim_detected": true,
+  "status": "killed"
+ },
+ {
+  "id": 25,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 134,
+   "op": "LCR||",
+   "col": 69,
+   "len": 2,
+   "rep": "&&",
+   "orig": "((opcode_i & `INST_SRAI_MASK) == `INST_SRAI)     ||"
+  },
+  "mutated": "((opcode_i & `INST_SRAI_MASK) == `INST_SRAI)     &&",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 26,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 147,
+   "op": "BOR&|",
+   "col": 30,
+   "len": 3,
+   "rep": " | ",
+   "orig": "((opcode_i & `INST_LB_MASK) == `INST_LB)         ||"
+  },
+  "mutated": "((opcode_i | `INST_LB_MASK) == `INST_LB)         ||",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 27,
+  "site": {
+   "file": "riscv_fetch.v",
+   "line": 257,
+   "op": "BOR&|",
+   "col": 61,
+   "len": 3,
+   "rep": " | ",
+   "orig": "assign fetch_valid_o       = (icache_valid_i || skid_valid_q) & !fetch_resp_drop_w;"
+  },
+  "mutated": "assign fetch_valid_o       = (icache_valid_i || skid_valid_q) | !fetch_resp_drop_w;",
+  "sim": {
+   "test": "BR_EQ_settled",
+   "diff": [
+    "x5:00000007!=00000000",
+    "x6:00000008!=00000000"
+   ]
+  },
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "DETECTED",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": true,
+  "sim_detected": true,
+  "status": "killed"
+ },
+ {
+  "id": 28,
+  "site": {
+   "file": "riscv_issue.v",
+   "line": 178,
+   "op": "UOI~",
+   "col": 50,
+   "len": 1,
+   "rep": "",
+   "orig": "wire opcode_valid_w = fetch_valid_i & ~squash_w & ~branch_csr_request_i;"
+  },
+  "mutated": "wire opcode_valid_w = fetch_valid_i & ~squash_w & branch_csr_request_i;",
+  "sim": {
+   "test": "BR_NE_settled",
+   "diff": [
+    "x1:00000000!=00000001",
+    "x5:00000000!=00000007",
+    "x6:00000000!=00000008"
+   ]
+  },
+  "formal": {
+   "alu_sym_regs": "DETECTED",
+   "mul_integration": "DETECTED",
+   "branch": "DETECTED",
+   "loadstore": "DETECTED",
+   "x0": "DETECTED",
+   "regfile": "DETECTED"
+  },
+  "formal_detected": true,
+  "sim_detected": true,
+  "status": "killed"
+ },
+ {
+  "id": 29,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 120,
+   "op": "LCR&&",
+   "col": 37,
+   "len": 2,
+   "rep": "||",
+   "orig": "(enable_muldiv_i && (opcode_i & `INST_REMU_MASK) == `INST_REMU));"
+  },
+  "mutated": "(enable_muldiv_i || (opcode_i & `INST_REMU_MASK) == `INST_REMU));",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 30,
+  "site": {
+   "file": "riscv_issue.v",
+   "line": 396,
+   "op": "LCR||",
+   "col": 31,
+   "len": 2,
+   "rep": "&&",
+   "orig": "if (lsu_stall_i || stall_w || div_pending_q || csr_pending_q)"
+  },
+  "mutated": "if (lsu_stall_i || stall_w && div_pending_q || csr_pending_q)",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 31,
+  "site": {
+   "file": "riscv_pipe_ctrl.v",
+   "line": 328,
+   "op": "LCR&&",
+   "col": 71,
+   "len": 2,
+   "rep": "||",
+   "orig": "assign rd_e2_o         = {5{(valid_e2_w && ctrl_e2_q[`PCINFO_RD_VALID] && ~stall_o)}} & opcode_e2_q[`RD_IDX_R];"
+  },
+  "mutated": "assign rd_e2_o         = {5{(valid_e2_w && ctrl_e2_q[`PCINFO_RD_VALID] || ~stall_o)}} & opcode_e2_q[`RD_IDX_R];",
+  "sim": {
+   "test": "rand150",
+   "diff": [
+    "x5:00000000!=fffffff0"
+   ]
+  },
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "DETECTED"
+  },
+  "formal_detected": true,
+  "sim_detected": true,
+  "status": "killed"
+ },
+ {
+  "id": 32,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 89,
+   "op": "BOR&|",
+   "col": 30,
+   "len": 3,
+   "rep": " | ",
+   "orig": "((opcode_i & `INST_BLTU_MASK) == `INST_BLTU)              ||"
+  },
+  "mutated": "((opcode_i | `INST_BLTU_MASK) == `INST_BLTU)              ||",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 33,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 86,
+   "op": "BOR&|",
+   "col": 30,
+   "len": 3,
+   "rep": " | ",
+   "orig": "((opcode_i & `INST_BNE_MASK) == `INST_BNE)                ||"
+  },
+  "mutated": "((opcode_i | `INST_BNE_MASK) == `INST_BNE)                ||",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 34,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 207,
+   "op": "ROR==",
+   "col": 50,
+   "len": 2,
+   "rep": "!=",
+   "orig": "((opcode_i & `INST_BGEU_MASK) == `INST_BGEU);"
+  },
+  "mutated": "((opcode_i & `INST_BGEU_MASK) != `INST_BGEU);",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 35,
+  "site": {
+   "file": "riscv_lsu.v",
+   "line": 171,
+   "op": "ROR==",
+   "col": 105,
+   "len": 2,
+   "rep": "!=",
+   "orig": "wire req_sw_lw_w = ((opcode_opcode_i & `INST_SW_MASK) == `INST_SW) || ((opcode_opcode_i & `INST_LW_MASK) == `INST_LW) || ((opcode_opcode_i & `INST_LWU_MASK) == `INST_LWU);"
+  },
+  "mutated": "wire req_sw_lw_w = ((opcode_opcode_i & `INST_SW_MASK) == `INST_SW) || ((opcode_opcode_i & `INST_LW_MASK) != `INST_LW) || ((opcode_opcode_i & `INST_LWU_MASK) == `INST_LWU);",
+  "sim": {
+   "test": "LOAD_USE",
+   "diff": [
+    "x2:00000000!=00000009",
+    "x3:00000000!=00000012",
+    "m1:00000000!=00000009"
+   ]
+  },
+  "formal": {
+   "alu_sym_regs": "DETECTED",
+   "mul_integration": "DETECTED",
+   "branch": "DETECTED",
+   "loadstore": "DETECTED",
+   "x0": "DETECTED",
+   "regfile": "DETECTED"
+  },
+  "formal_detected": true,
+  "sim_detected": true,
+  "status": "killed"
+ },
+ {
+  "id": 36,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 101,
+   "op": "ROR==",
+   "col": 52,
+   "len": 2,
+   "rep": "!=",
+   "orig": "((opcode_i & `INST_EBREAK_MASK) == `INST_EBREAK)          ||"
+  },
+  "mutated": "((opcode_i & `INST_EBREAK_MASK) != `INST_EBREAK)          ||",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 37,
+  "site": {
+   "file": "riscv_exec.v",
+   "line": 165,
+   "op": "ROR==",
+   "col": 49,
+   "len": 2,
+   "rep": "!=",
+   "orig": "else if ((opcode_opcode_i & `INST_SLTU_MASK) == `INST_SLTU) // sltu"
+  },
+  "mutated": "else if ((opcode_opcode_i & `INST_SLTU_MASK) != `INST_SLTU) // sltu",
+  "sim": {
+   "test": "BR_NE_settled",
+   "diff": [
+    "x1:00000000!=00000001",
+    "x5:00000000!=00000007",
+    "x6:00000000!=00000008"
+   ]
+  },
+  "formal": {
+   "alu_sym_regs": "DETECTED",
+   "mul_integration": "DETECTED",
+   "branch": "DETECTED",
+   "loadstore": "DETECTED",
+   "x0": "pass",
+   "regfile": "DETECTED"
+  },
+  "formal_detected": true,
+  "sim_detected": true,
+  "status": "killed"
+ },
+ {
+  "id": 38,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 142,
+   "op": "BOR&|",
+   "col": 30,
+   "len": 3,
+   "rep": " | ",
+   "orig": "((opcode_i & `INST_XOR_MASK) == `INST_XOR)       ||"
+  },
+  "mutated": "((opcode_i | `INST_XOR_MASK) == `INST_XOR)       ||",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 39,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 139,
+   "op": "ROR==",
+   "col": 49,
+   "len": 2,
+   "rep": "!=",
+   "orig": "((opcode_i & `INST_SLL_MASK) == `INST_SLL)       ||"
+  },
+  "mutated": "((opcode_i & `INST_SLL_MASK) != `INST_SLL)       ||",
+  "sim": {
+   "test": "rand12",
+   "diff": [
+    "x3:00000000!=ffffe000",
+    "x4:00000000!=00000004"
+   ]
+  },
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "DETECTED"
+  },
+  "formal_detected": true,
+  "sim_detected": true,
+  "status": "killed"
+ },
+ {
+  "id": 40,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 211,
+   "op": "BOR&|",
+   "col": 30,
+   "len": 3,
+   "rep": " | ",
+   "orig": "((opcode_i & `INST_MULH_MASK) == `INST_MULH)   ||"
+  },
+  "mutated": "((opcode_i | `INST_MULH_MASK) == `INST_MULH)   ||",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 41,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 180,
+   "op": "LCR||",
+   "col": 66,
+   "len": 2,
+   "rep": "&&",
+   "orig": "((opcode_i & `INST_SUB_MASK) == `INST_SUB)    ||"
+  },
+  "mutated": "((opcode_i & `INST_SUB_MASK) == `INST_SUB)    &&",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 42,
+  "site": {
+   "file": "riscv_issue.v",
+   "line": 399,
+   "op": "LCR&&",
+   "col": 28,
+   "len": 2,
+   "rep": "||",
+   "orig": "else if (opcode_valid_w &&"
+  },
+  "mutated": "else if (opcode_valid_w ||",
+  "sim": {
+   "test": "BR_EQ_settled",
+   "diff": [
+    "x5:00000007!=00000000",
+    "x6:00000008!=00000000"
+   ]
+  },
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "DETECTED",
+   "branch": "DETECTED",
+   "loadstore": "DETECTED",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": true,
+  "sim_detected": true,
+  "status": "killed"
+ },
+ {
+  "id": 43,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 163,
+   "op": "ROR==",
+   "col": 51,
+   "len": 2,
+   "rep": "!=",
+   "orig": "((opcode_i & `INST_CSRRC_MASK) == `INST_CSRRC)   ||"
+  },
+  "mutated": "((opcode_i & `INST_CSRRC_MASK) != `INST_CSRRC)   ||",
+  "sim": {
+   "test": "rand12",
+   "diff": [
+    "x3:00000000!=ffffe000",
+    "x4:00000000!=00000004"
+   ]
+  },
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "DETECTED"
+  },
+  "formal_detected": true,
+  "sim_detected": true,
+  "status": "killed"
+ },
+ {
+  "id": 44,
+  "site": {
+   "file": "riscv_pipe_ctrl.v",
+   "line": 446,
+   "op": "UOI~",
+   "col": 74,
+   "len": 1,
+   "rep": "",
+   "orig": "assign rd_wb_o         = {5{(valid_wb_o && ctrl_wb_q[`PCINFO_RD_VALID] && ~stall_o)}} & opcode_wb_q[`RD_IDX_R];"
+  },
+  "mutated": "assign rd_wb_o         = {5{(valid_wb_o && ctrl_wb_q[`PCINFO_RD_VALID] && stall_o)}} & opcode_wb_q[`RD_IDX_R];",
+  "sim": {
+   "test": "BR_NE_settled",
+   "diff": [
+    "x1:00000000!=00000001",
+    "x5:00000000!=00000007",
+    "x6:00000000!=00000008"
+   ]
+  },
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "DETECTED",
+   "loadstore": "DETECTED",
+   "x0": "pass",
+   "regfile": "DETECTED"
+  },
+  "formal_detected": true,
+  "sim_detected": true,
+  "status": "killed"
+ },
+ {
+  "id": 45,
+  "site": {
+   "file": "riscv_fetch.v",
+   "line": 166,
+   "op": "LCR&&",
+   "col": 29,
+   "len": 2,
+   "rep": "||",
+   "orig": "else if (icache_invalidate_o && !icache_accept_i)"
+  },
+  "mutated": "else if (icache_invalidate_o || !icache_accept_i)",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 46,
+  "site": {
+   "file": "riscv_lsu.v",
+   "line": 150,
+   "op": "BOR&|",
+   "col": 37,
+   "len": 3,
+   "rep": " | ",
+   "orig": "((opcode_opcode_i & `INST_LH_MASK) == `INST_LH)  ||"
+  },
+  "mutated": "((opcode_opcode_i | `INST_LH_MASK) == `INST_LH)  ||",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 47,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 182,
+   "op": "BOR&|",
+   "col": 30,
+   "len": 3,
+   "rep": " | ",
+   "orig": "((opcode_i & `INST_SLTU_MASK) == `INST_SLTU)  ||"
+  },
+  "mutated": "((opcode_i | `INST_SLTU_MASK) == `INST_SLTU)  ||",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 48,
+  "site": {
+   "file": "riscv_fetch.v",
+   "line": 219,
+   "op": "LCR&&",
+   "col": 21,
+   "len": 2,
+   "rep": "||",
+   "orig": "else if (icache_rd_o && icache_accept_i)"
+  },
+  "mutated": "else if (icache_rd_o || icache_accept_i)",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 49,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 162,
+   "op": "BOR&|",
+   "col": 30,
+   "len": 3,
+   "rep": " | ",
+   "orig": "((opcode_i & `INST_CSRRS_MASK) == `INST_CSRRS)   ||"
+  },
+  "mutated": "((opcode_i | `INST_CSRRS_MASK) == `INST_CSRRS)   ||",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 50,
+  "site": {
+   "file": "riscv_pipe_ctrl.v",
+   "line": 188,
+   "op": "BOR&|",
+   "col": 46,
+   "len": 3,
+   "rep": " | ",
+   "orig": "ctrl_e1_q[`PCINFO_DIV]      <= issue_div_i & ~take_interrupt_i;"
+  },
+  "mutated": "ctrl_e1_q[`PCINFO_DIV]      <= issue_div_i | ~take_interrupt_i;",
+  "sim": {
+   "test": "BR_NE_settled",
+   "diff": [
+    "x1:00000000!=00000001",
+    "x5:00000000!=00000007",
+    "x6:00000000!=00000008"
+   ]
+  },
+  "formal": {
+   "alu_sym_regs": "DETECTED",
+   "mul_integration": "DETECTED",
+   "branch": "DETECTED",
+   "loadstore": "DETECTED",
+   "x0": "DETECTED",
+   "regfile": "DETECTED"
+  },
+  "formal_detected": true,
+  "sim_detected": true,
+  "status": "killed"
+ },
+ {
+  "id": 51,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 66,
+   "op": "BOR&|",
+   "col": 30,
+   "len": 3,
+   "rep": " | ",
+   "orig": "((opcode_i & `INST_ORI_MASK) == `INST_ORI)                ||"
+  },
+  "mutated": "((opcode_i | `INST_ORI_MASK) == `INST_ORI)                ||",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 52,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 179,
+   "op": "ROR==",
+   "col": 49,
+   "len": 2,
+   "rep": "!=",
+   "orig": "((opcode_i & `INST_ADD_MASK) == `INST_ADD)    ||"
+  },
+  "mutated": "((opcode_i & `INST_ADD_MASK) != `INST_ADD)    ||",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 53,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 227,
+   "op": "LCR||",
+   "col": 78,
+   "len": 2,
+   "rep": "&&",
+   "orig": "((opcode_i & `INST_CSRRWI_MASK) == `INST_CSRRWI)          ||"
+  },
+  "mutated": "((opcode_i & `INST_CSRRWI_MASK) == `INST_CSRRWI)          &&",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 54,
+  "site": {
+   "file": "riscv_fetch.v",
+   "line": 257,
+   "op": "LCR||",
+   "col": 45,
+   "len": 2,
+   "rep": "&&",
+   "orig": "assign fetch_valid_o       = (icache_valid_i || skid_valid_q) & !fetch_resp_drop_w;"
+  },
+  "mutated": "assign fetch_valid_o       = (icache_valid_i && skid_valid_q) & !fetch_resp_drop_w;",
+  "sim": {
+   "test": "BR_NE_settled",
+   "diff": [
+    "x1:00000000!=00000001",
+    "x5:00000000!=00000007",
+    "x6:00000000!=00000008"
+   ]
+  },
+  "formal": {
+   "alu_sym_regs": "DETECTED",
+   "mul_integration": "DETECTED",
+   "branch": "DETECTED",
+   "loadstore": "DETECTED",
+   "x0": "DETECTED",
+   "regfile": "DETECTED"
+  },
+  "formal_detected": true,
+  "sim_detected": true,
+  "status": "killed"
+ },
+ {
+  "id": 55,
+  "site": {
+   "file": "riscv_pipe_ctrl.v",
+   "line": 183,
+   "op": "CST10",
+   "col": 35,
+   "len": 4,
+   "rep": "1'b0",
+   "orig": "valid_e1_q                  <= 1'b1;"
+  },
+  "mutated": "valid_e1_q                  <= 1'b0;",
+  "sim": {
+   "test": "BR_NE_settled",
+   "diff": [
+    "x1:00000000!=00000001",
+    "x5:00000000!=00000007",
+    "x6:00000000!=00000008"
+   ]
+  },
+  "formal": {
+   "alu_sym_regs": "DETECTED",
+   "mul_integration": "DETECTED",
+   "branch": "DETECTED",
+   "loadstore": "DETECTED",
+   "x0": "pass",
+   "regfile": "DETECTED"
+  },
+  "formal_detected": true,
+  "sim_detected": true,
+  "status": "killed"
+ },
+ {
+  "id": 56,
+  "site": {
+   "file": "riscv_exec.v",
+   "line": 165,
+   "op": "BOR&|",
+   "col": 29,
+   "len": 3,
+   "rep": " | ",
+   "orig": "else if ((opcode_opcode_i & `INST_SLTU_MASK) == `INST_SLTU) // sltu"
+  },
+  "mutated": "else if ((opcode_opcode_i | `INST_SLTU_MASK) == `INST_SLTU) // sltu",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 57,
+  "site": {
+   "file": "riscv_multiplier.v",
+   "line": 99,
+   "op": "BOR&|",
+   "col": 29,
+   "len": 3,
+   "rep": " | ",
+   "orig": "else if ((opcode_opcode_i & `INST_MULH_MASK) == `INST_MULH)"
+  },
+  "mutated": "else if ((opcode_opcode_i | `INST_MULH_MASK) == `INST_MULH)",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 58,
+  "site": {
+   "file": "riscv_lsu.v",
+   "line": 162,
+   "op": "ROR==",
+   "col": 56,
+   "len": 2,
+   "rep": "!=",
+   "orig": "((opcode_opcode_i & `INST_SW_MASK) == `INST_SW));"
+  },
+  "mutated": "((opcode_opcode_i & `INST_SW_MASK) != `INST_SW));",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 59,
+  "site": {
+   "file": "riscv_exec.v",
+   "line": 337,
+   "op": "CST10",
+   "col": 30,
+   "len": 4,
+   "rep": "1'b0",
+   "orig": "branch_taken_r      = 1'b1;"
+  },
+  "mutated": "branch_taken_r      = 1'b0;",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 60,
+  "site": {
+   "file": "riscv_pipe_ctrl.v",
+   "line": 186,
+   "op": "UOI~",
+   "col": 69,
+   "len": 1,
+   "rep": "",
+   "orig": "ctrl_e1_q[`PCINFO_STORE]    <= issue_lsu_i & ~issue_rd_valid_i & ~take_interrupt_i;"
+  },
+  "mutated": "ctrl_e1_q[`PCINFO_STORE]    <= issue_lsu_i & ~issue_rd_valid_i & take_interrupt_i;",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 61,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 185,
+   "op": "LCR||",
+   "col": 66,
+   "len": 2,
+   "rep": "&&",
+   "orig": "((opcode_i & `INST_AND_MASK) == `INST_AND)    ||"
+  },
+  "mutated": "((opcode_i & `INST_AND_MASK) == `INST_AND)    &&",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 62,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 221,
+   "op": "ROR==",
+   "col": 51,
+   "len": 2,
+   "rep": "!=",
+   "orig": "assign csr_o =      ((opcode_i & `INST_ECALL_MASK) == `INST_ECALL)            ||"
+  },
+  "mutated": "assign csr_o =      ((opcode_i & `INST_ECALL_MASK) != `INST_ECALL)            ||",
+  "sim": {
+   "test": "BR_NE_settled",
+   "diff": [
+    "x1:00000000!=00000001",
+    "x5:00000000!=00000007",
+    "x6:00000000!=00000008"
+   ]
+  },
+  "formal": {
+   "alu_sym_regs": "DETECTED",
+   "mul_integration": "DETECTED",
+   "branch": "DETECTED",
+   "loadstore": "DETECTED",
+   "x0": "pass",
+   "regfile": "DETECTED"
+  },
+  "formal_detected": true,
+  "sim_detected": true,
+  "status": "killed"
+ },
+ {
+  "id": 63,
+  "site": {
+   "file": "riscv_lsu.v",
+   "line": 171,
+   "op": "LCR||",
+   "col": 118,
+   "len": 2,
+   "rep": "&&",
+   "orig": "wire req_sw_lw_w = ((opcode_opcode_i & `INST_SW_MASK) == `INST_SW) || ((opcode_opcode_i & `INST_LW_MASK) == `INST_LW) || ((opcode_opcode_i & `INST_LWU_MASK) == `INST_LWU);"
+  },
+  "mutated": "wire req_sw_lw_w = ((opcode_opcode_i & `INST_SW_MASK) == `INST_SW) || ((opcode_opcode_i & `INST_LW_MASK) == `INST_LW) && ((opcode_opcode_i & `INST_LWU_MASK) == `INST_LWU);",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 64,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 229,
+   "op": "LCR||",
+   "col": 78,
+   "len": 2,
+   "rep": "&&",
+   "orig": "((opcode_i & `INST_CSRRCI_MASK) == `INST_CSRRCI)          ||"
+  },
+  "mutated": "((opcode_i & `INST_CSRRCI_MASK) == `INST_CSRRCI)          &&",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 65,
+  "site": {
+   "file": "riscv_multiplier.v",
+   "line": 126,
+   "op": "LCR&&",
+   "col": 24,
+   "len": 2,
+   "rep": "||",
+   "orig": "else if (opcode_valid_i && mult_inst_w)"
+  },
+  "mutated": "else if (opcode_valid_i || mult_inst_w)",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 66,
+  "site": {
+   "file": "riscv_lsu.v",
+   "line": 154,
+   "op": "BOR&|",
+   "col": 37,
+   "len": 3,
+   "rep": " | ",
+   "orig": "((opcode_opcode_i & `INST_LWU_MASK) == `INST_LWU));"
+  },
+  "mutated": "((opcode_opcode_i | `INST_LWU_MASK) == `INST_LWU));",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 67,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 206,
+   "op": "BOR&|",
+   "col": 30,
+   "len": 3,
+   "rep": " | ",
+   "orig": "((opcode_i & `INST_BLTU_MASK) == `INST_BLTU) ||"
+  },
+  "mutated": "((opcode_i | `INST_BLTU_MASK) == `INST_BLTU) ||",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 68,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 219,
+   "op": "BOR&|",
+   "col": 30,
+   "len": 3,
+   "rep": " | ",
+   "orig": "((opcode_i & `INST_REMU_MASK) == `INST_REMU));"
+  },
+  "mutated": "((opcode_i | `INST_REMU_MASK) == `INST_REMU));",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 69,
+  "site": {
+   "file": "riscv_pipe_ctrl.v",
+   "line": 375,
+   "op": "CST01",
+   "col": 23,
+   "len": 4,
+   "rep": "1'b1",
+   "orig": "csr_wr_wb_q     <= 1'b0;"
+  },
+  "mutated": "csr_wr_wb_q     <= 1'b1;",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 70,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 62,
+   "op": "ROR==",
+   "col": 51,
+   "len": 2,
+   "rep": "!=",
+   "orig": "~(((opcode_i & `INST_ANDI_MASK) == `INST_ANDI)             ||"
+  },
+  "mutated": "~(((opcode_i & `INST_ANDI_MASK) != `INST_ANDI)             ||",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 71,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 165,
+   "op": "LCR||",
+   "col": 69,
+   "len": 2,
+   "rep": "&&",
+   "orig": "((opcode_i & `INST_CSRRSI_MASK) == `INST_CSRRSI) ||"
+  },
+  "mutated": "((opcode_i & `INST_CSRRSI_MASK) == `INST_CSRRSI) &&",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 72,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 100,
+   "op": "LCR||",
+   "col": 78,
+   "len": 2,
+   "rep": "&&",
+   "orig": "((opcode_i & `INST_ECALL_MASK) == `INST_ECALL)            ||"
+  },
+  "mutated": "((opcode_i & `INST_ECALL_MASK) == `INST_ECALL)            &&",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 73,
+  "site": {
+   "file": "riscv_pipe_ctrl.v",
+   "line": 422,
+   "op": "UOI~",
+   "col": 39,
+   "len": 1,
+   "rep": "",
+   "orig": "ctrl_wb_q       <= ctrl_e2_q & ~(1 << `PCINFO_RD_VALID);"
+  },
+  "mutated": "ctrl_wb_q       <= ctrl_e2_q & (1 << `PCINFO_RD_VALID);",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 74,
+  "site": {
+   "file": "riscv_fetch.v",
+   "line": 189,
+   "op": "AOR+-",
+   "col": 39,
+   "len": 3,
+   "rep": " - ",
+   "orig": "pc_f_q  <= {icache_pc_w[31:2],2'b0} + 32'd4;"
+  },
+  "mutated": "pc_f_q  <= {icache_pc_w[31:2],2'b0} - 32'd4;",
+  "sim": {
+   "test": "BR_NE_settled",
+   "diff": [
+    "x5:00000000!=00000007",
+    "x6:00000000!=00000008",
+    "x7:00000000!=00000009"
+   ]
+  },
+  "formal": {
+   "alu_sym_regs": "DETECTED",
+   "mul_integration": "DETECTED",
+   "branch": "DETECTED",
+   "loadstore": "DETECTED",
+   "x0": "DETECTED",
+   "regfile": "DETECTED"
+  },
+  "formal_detected": true,
+  "sim_detected": true,
+  "status": "killed"
+ },
+ {
+  "id": 75,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 227,
+   "op": "ROR==",
+   "col": 52,
+   "len": 2,
+   "rep": "!=",
+   "orig": "((opcode_i & `INST_CSRRWI_MASK) == `INST_CSRRWI)          ||"
+  },
+  "mutated": "((opcode_i & `INST_CSRRWI_MASK) != `INST_CSRRWI)          ||",
+  "sim": {
+   "test": "BR_NE_settled",
+   "diff": [
+    "x1:00000000!=00000001",
+    "x5:00000000!=00000007",
+    "x6:00000000!=00000008"
+   ]
+  },
+  "formal": {
+   "alu_sym_regs": "DETECTED",
+   "mul_integration": "DETECTED",
+   "branch": "DETECTED",
+   "loadstore": "DETECTED",
+   "x0": "pass",
+   "regfile": "DETECTED"
+  },
+  "formal_detected": true,
+  "sim_detected": true,
+  "status": "killed"
+ },
+ {
+  "id": 76,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 187,
+   "op": "BOR&|",
+   "col": 30,
+   "len": 3,
+   "rep": " | ",
+   "orig": "((opcode_i & `INST_SRL_MASK) == `INST_SRL)    ||"
+  },
+  "mutated": "((opcode_i | `INST_SRL_MASK) == `INST_SRL)    ||",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 77,
+  "site": {
+   "file": "riscv_lsu.v",
+   "line": 399,
+   "op": "LCR&&",
+   "col": 30,
+   "len": 2,
+   "rep": "||",
+   "orig": "if (load_signed_r && wb_result_r[7])"
+  },
+  "mutated": "if (load_signed_r || wb_result_r[7])",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 78,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 91,
+   "op": "ROR==",
+   "col": 48,
+   "len": 2,
+   "rep": "!=",
+   "orig": "((opcode_i & `INST_LB_MASK) == `INST_LB)                  ||"
+  },
+  "mutated": "((opcode_i & `INST_LB_MASK) != `INST_LB)                  ||",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 79,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 73,
+   "op": "BOR&|",
+   "col": 30,
+   "len": 3,
+   "rep": " | ",
+   "orig": "((opcode_i & `INST_ADD_MASK) == `INST_ADD)                ||"
+  },
+  "mutated": "((opcode_i | `INST_ADD_MASK) == `INST_ADD)                ||",
+  "sim": {
+   "test": "RAW_d1",
+   "diff": [
+    "x2:00000000!=00000006",
+    "x3:00000000!=0000000c"
+   ]
+  },
+  "formal": {
+   "alu_sym_regs": "DETECTED",
+   "mul_integration": "DETECTED",
+   "branch": "DETECTED",
+   "loadstore": "DETECTED",
+   "x0": "DETECTED",
+   "regfile": "DETECTED"
+  },
+  "formal_detected": true,
+  "sim_detected": true,
+  "status": "killed"
+ },
+ {
+  "id": 80,
+  "site": {
+   "file": "riscv_alu.v",
+   "line": 138,
+   "op": "ROR==",
+   "col": 27,
+   "len": 2,
+   "rep": "!=",
+   "orig": "if (alu_b_i[1] == 1'b1)"
+  },
+  "mutated": "if (alu_b_i[1] != 1'b1)",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 81,
+  "site": {
+   "file": "riscv_exec.v",
+   "line": 213,
+   "op": "BOR&|",
+   "col": 29,
+   "len": 3,
+   "rep": " | ",
+   "orig": "else if ((opcode_opcode_i & `INST_SRLI_MASK) == `INST_SRLI) // srli"
+  },
+  "mutated": "else if ((opcode_opcode_i | `INST_SRLI_MASK) == `INST_SRLI) // srli",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 82,
+  "site": {
+   "file": "riscv_lsu.v",
+   "line": 188,
+   "op": "LCR&&",
+   "col": 23,
+   "len": 2,
+   "rep": "||",
+   "orig": "if (opcode_valid_i && ((opcode_opcode_i & `INST_CSRRW_MASK) == `INST_CSRRW))"
+  },
+  "mutated": "if (opcode_valid_i || ((opcode_opcode_i & `INST_CSRRW_MASK) == `INST_CSRRW))",
+  "sim": {
+   "test": "LOAD_USE",
+   "diff": [
+    "m0:00000009!=00000000",
+    "m1:00000000!=00000009"
+   ]
+  },
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "DETECTED",
+   "x0": "pass",
+   "regfile": "DETECTED"
+  },
+  "formal_detected": true,
+  "sim_detected": true,
+  "status": "killed"
+ },
+ {
+  "id": 83,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 209,
+   "op": "LCR&&",
+   "col": 36,
+   "len": 2,
+   "rep": "||",
+   "orig": "assign mul_o =      enable_muldiv_i &&"
+  },
+  "mutated": "assign mul_o =      enable_muldiv_i ||",
+  "sim": {
+   "test": "BR_NE_settled",
+   "diff": [
+    "x1:00000000!=00000001",
+    "x5:00000000!=00000007",
+    "x6:00000000!=00000008"
+   ]
+  },
+  "formal": {
+   "alu_sym_regs": "DETECTED",
+   "mul_integration": "DETECTED",
+   "branch": "DETECTED",
+   "loadstore": "DETECTED",
+   "x0": "pass",
+   "regfile": "DETECTED"
+  },
+  "formal_detected": true,
+  "sim_detected": true,
+  "status": "killed"
+ },
+ {
+  "id": 84,
+  "site": {
+   "file": "riscv_pipe_ctrl.v",
+   "line": 186,
+   "op": "UOI~",
+   "col": 49,
+   "len": 1,
+   "rep": "",
+   "orig": "ctrl_e1_q[`PCINFO_STORE]    <= issue_lsu_i & ~issue_rd_valid_i & ~take_interrupt_i;"
+  },
+  "mutated": "ctrl_e1_q[`PCINFO_STORE]    <= issue_lsu_i & issue_rd_valid_i & ~take_interrupt_i;",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 85,
+  "site": {
+   "file": "riscv_fetch.v",
+   "line": 94,
+   "op": "LCR||",
+   "col": 44,
+   "len": 2,
+   "rep": "&&",
+   "orig": "wire        stall_w       = !fetch_accept_i || icache_busy_w || !icache_accept_i;"
+  },
+  "mutated": "wire        stall_w       = !fetch_accept_i && icache_busy_w || !icache_accept_i;",
+  "sim": {
+   "test": "rand6",
+   "diff": [
+    "x2:00000004!=00000000",
+    "m7:00000004!=00000000"
+   ]
+  },
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "DETECTED",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": true,
+  "sim_detected": true,
+  "status": "killed"
+ },
+ {
+  "id": 86,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 136,
+   "op": "BOR&|",
+   "col": 30,
+   "len": 3,
+   "rep": " | ",
+   "orig": "((opcode_i & `INST_ANDI_MASK) == `INST_ANDI)     ||"
+  },
+  "mutated": "((opcode_i | `INST_ANDI_MASK) == `INST_ANDI)     ||",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 87,
+  "site": {
+   "file": "riscv_lsu.v",
+   "line": 356,
+   "op": "UOI~",
+   "col": 137,
+   "len": 1,
+   "rep": "",
+   "orig": ",.push_i(((mem_rd_o || (|mem_wr_o) || mem_writeback_o || mem_invalidate_o || mem_flush_o) && mem_accept_i) || (mem_unaligned_e1_q && ~delay_lsu_e2_w))"
+  },
+  "mutated": ",.push_i(((mem_rd_o || (|mem_wr_o) || mem_writeback_o || mem_invalidate_o || mem_flush_o) && mem_accept_i) || (mem_unaligned_e1_q && delay_lsu_e2_w))",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 88,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 67,
+   "op": "BOR&|",
+   "col": 30,
+   "len": 3,
+   "rep": " | ",
+   "orig": "((opcode_i & `INST_XORI_MASK) == `INST_XORI)              ||"
+  },
+  "mutated": "((opcode_i | `INST_XORI_MASK) == `INST_XORI)              ||",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 89,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 231,
+   "op": "BOR&|",
+   "col": 30,
+   "len": 3,
+   "rep": " | ",
+   "orig": "((opcode_i & `INST_FENCE_MASK) == `INST_FENCE)            ||"
+  },
+  "mutated": "((opcode_i | `INST_FENCE_MASK) == `INST_FENCE)            ||",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 90,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 217,
+   "op": "LCR||",
+   "col": 65,
+   "len": 2,
+   "rep": "&&",
+   "orig": "((opcode_i & `INST_DIVU_MASK) == `INST_DIVU) ||"
+  },
+  "mutated": "((opcode_i & `INST_DIVU_MASK) == `INST_DIVU) &&",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 91,
+  "site": {
+   "file": "riscv_fetch.v",
+   "line": 246,
+   "op": "UOI!",
+   "col": 26,
+   "len": 1,
+   "rep": "",
+   "orig": "else if (fetch_valid_o && !fetch_accept_i)"
+  },
+  "mutated": "else if (fetch_valid_o && fetch_accept_i)",
+  "sim": {
+   "test": "BR_NE_settled",
+   "diff": [
+    "x5:00000000!=00000007",
+    "x6:00000000!=00000008",
+    "x7:00000000!=00000009"
+   ]
+  },
+  "formal": {
+   "alu_sym_regs": "DETECTED",
+   "mul_integration": "DETECTED",
+   "branch": "DETECTED",
+   "loadstore": "DETECTED",
+   "x0": "DETECTED",
+   "regfile": "DETECTED"
+  },
+  "formal_detected": true,
+  "sim_detected": true,
+  "status": "killed"
+ },
+ {
+  "id": 92,
+  "site": {
+   "file": "riscv_fetch.v",
+   "line": 161,
+   "op": "CST01",
+   "col": 22,
+   "len": 4,
+   "rep": "1'b1",
+   "orig": "icache_fetch_q <= 1'b0;"
+  },
+  "mutated": "icache_fetch_q <= 1'b1;",
+  "sim": {
+   "test": "BR_EQ_lw_d1",
+   "diff": [
+    "x7:00000000!=00000009"
+   ]
+  },
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "DETECTED",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": true,
+  "sim_detected": true,
+  "status": "killed"
+ },
+ {
+  "id": 93,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 190,
+   "op": "ROR==",
+   "col": 48,
+   "len": 2,
+   "rep": "!=",
+   "orig": "assign lsu_o =      ((opcode_i & `INST_LB_MASK) == `INST_LB)   ||"
+  },
+  "mutated": "assign lsu_o =      ((opcode_i & `INST_LB_MASK) != `INST_LB)   ||",
+  "sim": {
+   "test": "BR_NE_settled",
+   "diff": [
+    "x1:00000000!=00000001",
+    "x5:00000000!=00000007",
+    "x6:00000000!=00000008"
+   ]
+  },
+  "formal": {
+   "alu_sym_regs": "DETECTED",
+   "mul_integration": "DETECTED",
+   "branch": "DETECTED",
+   "loadstore": "DETECTED",
+   "x0": "DETECTED",
+   "regfile": "DETECTED"
+  },
+  "formal_detected": true,
+  "sim_detected": true,
+  "status": "killed"
+ },
+ {
+  "id": 94,
+  "site": {
+   "file": "riscv_exec.v",
+   "line": 219,
+   "op": "ROR==",
+   "col": 49,
+   "len": 2,
+   "rep": "!=",
+   "orig": "else if ((opcode_opcode_i & `INST_SRAI_MASK) == `INST_SRAI) // srai"
+  },
+  "mutated": "else if ((opcode_opcode_i & `INST_SRAI_MASK) != `INST_SRAI) // srai",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 95,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 88,
+   "op": "LCR||",
+   "col": 78,
+   "len": 2,
+   "rep": "&&",
+   "orig": "((opcode_i & `INST_BGE_MASK) == `INST_BGE)                ||"
+  },
+  "mutated": "((opcode_i & `INST_BGE_MASK) == `INST_BGE)                &&",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 96,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 106,
+   "op": "LCR||",
+   "col": 78,
+   "len": 2,
+   "rep": "&&",
+   "orig": "((opcode_i & `INST_CSRRWI_MASK) == `INST_CSRRWI)          ||"
+  },
+  "mutated": "((opcode_i & `INST_CSRRWI_MASK) == `INST_CSRRWI)          &&",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 97,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 207,
+   "op": "BOR&|",
+   "col": 30,
+   "len": 3,
+   "rep": " | ",
+   "orig": "((opcode_i & `INST_BGEU_MASK) == `INST_BGEU);"
+  },
+  "mutated": "((opcode_i | `INST_BGEU_MASK) == `INST_BGEU);",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 98,
+  "site": {
+   "file": "riscv_issue.v",
+   "line": 418,
+   "op": "CST10",
+   "col": 87,
+   "len": 4,
+   "rep": "1'b0",
+   "orig": "assign fetch_accept_o       = opcode_valid_w ? (opcode_accept_r & ~take_interrupt_i) : 1'b1;"
+  },
+  "mutated": "assign fetch_accept_o       = opcode_valid_w ? (opcode_accept_r & ~take_interrupt_i) : 1'b0;",
+  "sim": {
+   "test": "BR_NE_settled",
+   "diff": [
+    "x1:00000000!=00000001",
+    "x5:00000000!=00000007",
+    "x6:00000000!=00000008"
+   ]
+  },
+  "formal": {
+   "alu_sym_regs": "DETECTED",
+   "mul_integration": "DETECTED",
+   "branch": "DETECTED",
+   "loadstore": "DETECTED",
+   "x0": "DETECTED",
+   "regfile": "DETECTED"
+  },
+  "formal_detected": true,
+  "sim_detected": true,
+  "status": "killed"
+ },
+ {
+  "id": 99,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 192,
+   "op": "BOR&|",
+   "col": 30,
+   "len": 3,
+   "rep": " | ",
+   "orig": "((opcode_i & `INST_LW_MASK) == `INST_LW)   ||"
+  },
+  "mutated": "((opcode_i | `INST_LW_MASK) == `INST_LW)   ||",
+  "sim": {
+   "test": "LOAD_USE",
+   "diff": [
+    "x2:00000000!=00000009",
+    "x3:00000000!=00000012"
+   ]
+  },
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "DETECTED",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": true,
+  "sim_detected": true,
+  "status": "killed"
+ },
+ {
+  "id": 100,
+  "site": {
+   "file": "riscv_pipe_ctrl.v",
+   "line": 169,
+   "op": "CST01",
+   "col": 23,
+   "len": 4,
+   "rep": "1'b1",
+   "orig": "valid_e1_q      <= 1'b0;"
+  },
+  "mutated": "valid_e1_q      <= 1'b1;",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 101,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 67,
+   "op": "ROR==",
+   "col": 50,
+   "len": 2,
+   "rep": "!=",
+   "orig": "((opcode_i & `INST_XORI_MASK) == `INST_XORI)              ||"
+  },
+  "mutated": "((opcode_i & `INST_XORI_MASK) != `INST_XORI)              ||",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 102,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 204,
+   "op": "ROR==",
+   "col": 49,
+   "len": 2,
+   "rep": "!=",
+   "orig": "((opcode_i & `INST_BLT_MASK) == `INST_BLT)   ||"
+  },
+  "mutated": "((opcode_i & `INST_BLT_MASK) != `INST_BLT)   ||",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 103,
+  "site": {
+   "file": "riscv_lsu.v",
+   "line": 303,
+   "op": "CST01",
+   "col": 26,
+   "len": 4,
+   "rep": "1'b1",
+   "orig": "mem_cacheable_q    <= 1'b0;"
+  },
+  "mutated": "mem_cacheable_q    <= 1'b1;",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 104,
+  "site": {
+   "file": "riscv_exec.v",
+   "line": 369,
+   "op": "BOR&|",
+   "col": 29,
+   "len": 3,
+   "rep": " | ",
+   "orig": "else if ((opcode_opcode_i & `INST_BGEU_MASK) == `INST_BGEU) // bgeu"
+  },
+  "mutated": "else if ((opcode_opcode_i | `INST_BGEU_MASK) == `INST_BGEU) // bgeu",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 105,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 72,
+   "op": "ROR==",
+   "col": 51,
+   "len": 2,
+   "rep": "!=",
+   "orig": "((opcode_i & `INST_AUIPC_MASK) == `INST_AUIPC)            ||"
+  },
+  "mutated": "((opcode_i & `INST_AUIPC_MASK) != `INST_AUIPC)            ||",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 106,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 143,
+   "op": "BOR&|",
+   "col": 30,
+   "len": 3,
+   "rep": " | ",
+   "orig": "((opcode_i & `INST_SRL_MASK) == `INST_SRL)       ||"
+  },
+  "mutated": "((opcode_i | `INST_SRL_MASK) == `INST_SRL)       ||",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 107,
+  "site": {
+   "file": "riscv_issue.v",
+   "line": 415,
+   "op": "BOR&|",
+   "col": 45,
+   "len": 3,
+   "rep": " | ",
+   "orig": "assign div_opcode_valid_o   = enable_muldiv_w & opcode_issue_r;"
+  },
+  "mutated": "assign div_opcode_valid_o   = enable_muldiv_w | opcode_issue_r;",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 108,
+  "site": {
+   "file": "riscv_lsu.v",
+   "line": 337,
+   "op": "LCR||",
+   "col": 91,
+   "len": 2,
+   "rep": "&&",
+   "orig": "assign stall_o          = ((mem_writeback_o || mem_invalidate_o || mem_flush_o || mem_rd_o || mem_wr_o != 4'b0) && !mem_accept_i) || delay_lsu_e2_w || mem_unaligned_e1_q;"
+  },
+  "mutated": "assign stall_o          = ((mem_writeback_o || mem_invalidate_o || mem_flush_o || mem_rd_o && mem_wr_o != 4'b0) && !mem_accept_i) || delay_lsu_e2_w || mem_unaligned_e1_q;",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 109,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 173,
+   "op": "ROR==",
+   "col": 50,
+   "len": 2,
+   "rep": "!=",
+   "orig": "((opcode_i & `INST_XORI_MASK) == `INST_XORI)  ||"
+  },
+  "mutated": "((opcode_i & `INST_XORI_MASK) != `INST_XORI)  ||",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 110,
+  "site": {
+   "file": "riscv_lsu.v",
+   "line": 172,
+   "op": "LCR||",
+   "col": 118,
+   "len": 2,
+   "rep": "&&",
+   "orig": "wire req_sh_lh_w = ((opcode_opcode_i & `INST_SH_MASK) == `INST_SH) || ((opcode_opcode_i & `INST_LH_MASK) == `INST_LH) || ((opcode_opcode_i & `INST_LHU_MASK) == `INST_LHU);"
+  },
+  "mutated": "wire req_sh_lh_w = ((opcode_opcode_i & `INST_SH_MASK) == `INST_SH) || ((opcode_opcode_i & `INST_LH_MASK) == `INST_LH) && ((opcode_opcode_i & `INST_LHU_MASK) == `INST_LHU);",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 111,
+  "site": {
+   "file": "riscv_alu.v",
+   "line": 178,
+   "op": "BOR|&",
+   "col": 36,
+   "len": 3,
+   "rep": " & ",
+   "orig": "result_r      = (alu_a_i | alu_b_i);"
+  },
+  "mutated": "result_r      = (alu_a_i & alu_b_i);",
+  "sim": {
+   "test": "rand5",
+   "diff": [
+    "x3:00000001!=fffffdcc",
+    "x5:00000001!=fffffdcc"
+   ]
+  },
+  "formal": {
+   "alu_sym_regs": "DETECTED",
+   "mul_integration": "DETECTED",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": true,
+  "sim_detected": true,
+  "status": "killed"
+ },
+ {
+  "id": 112,
+  "site": {
+   "file": "riscv_issue.v",
+   "line": 401,
+   "op": "LCR||",
+   "col": 39,
+   "len": 2,
+   "rep": "&&",
+   "orig": "scoreboard_r[issue_rb_idx_w] ||"
+  },
+  "mutated": "scoreboard_r[issue_rb_idx_w] &&",
+  "sim": {
+   "test": "LOAD_USE_sw",
+   "diff": [
+    "m2:00000000!=00000009"
+   ]
+  },
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "DETECTED",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": true,
+  "sim_detected": true,
+  "status": "killed"
+ },
+ {
+  "id": 113,
+  "site": {
+   "file": "riscv_alu.v",
+   "line": 73,
+   "op": "AOR-+",
+   "col": 35,
+   "len": 3,
+   "rep": " + ",
+   "orig": "wire [31:0]     sub_res_w = alu_a_i - alu_b_i;"
+  },
+  "mutated": "wire [31:0]     sub_res_w = alu_a_i + alu_b_i;",
+  "sim": {
+   "test": "rand17",
+   "diff": [
+    "x7:00000005!=00000003",
+    "x9:00000005!=00000003",
+    "x10:00000005!=00000003"
+   ]
+  },
+  "formal": {
+   "alu_sym_regs": "DETECTED",
+   "mul_integration": "DETECTED",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": true,
+  "sim_detected": true,
+  "status": "killed"
+ },
+ {
+  "id": 114,
+  "site": {
+   "file": "riscv_decoder.v",
+   "line": 203,
+   "op": "ROR==",
+   "col": 49,
+   "len": 2,
+   "rep": "!=",
+   "orig": "((opcode_i & `INST_BNE_MASK) == `INST_BNE)   ||"
+  },
+  "mutated": "((opcode_i & `INST_BNE_MASK) != `INST_BNE)   ||",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 115,
+  "site": {
+   "file": "riscv_pipe_ctrl.v",
+   "line": 392,
+   "op": "CST01",
+   "col": 23,
+   "len": 4,
+   "rep": "1'b1",
+   "orig": "csr_wr_wb_q     <= 1'b0;"
+  },
+  "mutated": "csr_wr_wb_q     <= 1'b1;",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 116,
+  "site": {
+   "file": "riscv_issue.v",
+   "line": 371,
+   "op": "CST01",
+   "col": 25,
+   "len": 4,
+   "rep": "1'b1",
+   "orig": "opcode_issue_r     = 1'b0;"
+  },
+  "mutated": "opcode_issue_r     = 1'b1;",
+  "sim": {
+   "test": "rand12",
+   "diff": [
+    "m5:00000002!=00000000"
+   ]
+  },
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "DETECTED",
+   "branch": "DETECTED",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": true,
+  "sim_detected": true,
+  "status": "killed"
+ },
+ {
+  "id": 117,
+  "site": {
+   "file": "riscv_lsu.v",
+   "line": 356,
+   "op": "LCR||",
+   "col": 78,
+   "len": 2,
+   "rep": "&&",
+   "orig": ",.push_i(((mem_rd_o || (|mem_wr_o) || mem_writeback_o || mem_invalidate_o || mem_flush_o) && mem_accept_i) || (mem_unaligned_e1_q && ~delay_lsu_e2_w))"
+  },
+  "mutated": ",.push_i(((mem_rd_o || (|mem_wr_o) || mem_writeback_o || mem_invalidate_o && mem_flush_o) && mem_accept_i) || (mem_unaligned_e1_q && ~delay_lsu_e2_w))",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 118,
+  "site": {
+   "file": "riscv_decode.v",
+   "line": 92,
+   "op": "BOR|&",
+   "col": 57,
+   "len": 3,
+   "rep": " & ",
+   "orig": "wire [31:0] fetch_in_instr_w = (fetch_in_fault_page_i | fetch_in_fault_fetch_i) ? 32'b0 : fetch_in_instr_i;"
+  },
+  "mutated": "wire [31:0] fetch_in_instr_w = (fetch_in_fault_page_i & fetch_in_fault_fetch_i) ? 32'b0 : fetch_in_instr_i;",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 119,
+  "site": {
+   "file": "riscv_lsu.v",
+   "line": 153,
+   "op": "BOR&|",
+   "col": 37,
+   "len": 3,
+   "rep": " | ",
+   "orig": "((opcode_opcode_i & `INST_LHU_MASK) == `INST_LHU) ||"
+  },
+  "mutated": "((opcode_opcode_i | `INST_LHU_MASK) == `INST_LHU) ||",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ },
+ {
+  "id": 120,
+  "site": {
+   "file": "riscv_exec.v",
+   "line": 326,
+   "op": "BOR&|",
+   "col": 24,
+   "len": 3,
+   "rep": " | ",
+   "orig": "if ((opcode_opcode_i & `INST_JAL_MASK) == `INST_JAL) // jal"
+  },
+  "mutated": "if ((opcode_opcode_i | `INST_JAL_MASK) == `INST_JAL) // jal",
+  "sim": null,
+  "formal": {
+   "alu_sym_regs": "pass",
+   "mul_integration": "pass",
+   "branch": "pass",
+   "loadstore": "pass",
+   "x0": "pass",
+   "regfile": "pass"
+  },
+  "formal_detected": false,
+  "sim_detected": false,
+  "status": "survived"
+ }
+]

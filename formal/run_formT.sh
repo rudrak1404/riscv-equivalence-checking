@@ -5,6 +5,9 @@ mkdir -p $D/build; ulimit -v 9000000
 case "$T$C" in
   LUA) N=55;; LUB) N=144;;
   X0A) N=46;; X0B) N=120;;
+  RFA) N=55;; RFB) N=144;;
+  ALUA) N=40;; ALUB) N=104;;
+  BRA) N=58;; BRB) N=152;;
 esac
 # A is single-edge: async2sync/dffunmap is exact. B also uses negedge flops: clk2fflogic models both edges exactly.
 if [ "$C" = A ]; then SRC="$D/ultraembedded_riscv/core/riscv/*.v"; INC=$D/ultraembedded_riscv/core/riscv; CLK="async2sync; dffunmap"

@@ -1,3 +1,3 @@
-## run: top=formT_LU_B core=B depth=144 engine=bmc3 defs='' bsrc='/home/rudra/formal/build/jasonlin_fixed'
-No output asserted in 144 frames. Resource limit reached (conf limit 0). Time =   183.77 sec
+## run: top=formT_LU_B core=B depth=144 engine=bmc3 defs='' asrc='orig' bsrc='/home/rudra/formal/build/jasonlin_fixed'
+No output asserted in 144 frames. Resource limit reached (conf limit 0). Time =   235.99 sec
 ##   Status: PASSED (bounded)

@@ -24,10 +24,13 @@ sudo apt install yosys iverilog z3 python3
 `yosys` provides `yosys-smtbmc` and `yosys-abc` (ABC). No commercial tools and no SymbiYosys are needed.
 Tested with Yosys 0.52, Icarus Verilog 12.0, z3 4.13.3, Python 3.14.
 
+The shell scripts are not safe for paths containing spaces. Clone into a space-free path, or run through a
+space-free symlink (for example `ln -s "/mnt/c/My Projects/riscv-equivalence-checking" ~/formal`).
+
 ## Reproduce everything
 
 ```
-bash run_all.sh            # ~1.5 h on 16 cores; regenerates results/ from scratch
+bash run_all.sh            # ~6 h on 16 cores; regenerates results/ from scratch
 ```
 
 Steps performed by `run_all.sh`:
@@ -38,7 +41,8 @@ Steps performed by `run_all.sh`:
 | directed divergence probes | `harness/directed.py`, `harness/confirm_fix.py --directed` | `results/directed*.txt` |
 | random co-simulation, golden vs A vs B vs patched B | `harness/campaign.sh` | `results/cosim/` |
 | root-cause attribution of every B failure | `harness/attribute.py` | `results/attribution.txt` |
-| formal suite (42 jobs, expected-vs-actual check) | `formal/run_suite.sh` | `results/formal_summary.txt`, `results/suite/` |
+| formal suite incl. direct A-vs-B miters (expected-vs-actual check) | `formal/run_suite.sh` | `results/formal_summary.txt`, `results/suite/` |
+| mutation analysis of the verification flow (120 mutants of A) | `harness/mutate_A.py`, `harness/classify_mutants.py` | `results/mutation.txt`, `results/mutation.json`, `results/mutation_classified.txt` |
 | summary | `harness/summarize.py` | `results/SUMMARY.md` |
 
 ## Individual tools
@@ -52,8 +56,9 @@ python3 harness/vendor_check.py                   # why B passes its own vendor 
 python3 harness/make_fixed_B.py [--out DIR] [F1 F2 F3 F4]   # build a patched copy of B
 bash formal/run_alu.sh                            # exhaustive ALU equivalence (DEFS=-DNEG: negative control)
 bash formal/run_mul.sh                            # MUL equivalence, all 32-bit operands
-bash formal/run_abc.sh <top> <A|B> <depth>        # one BMC job with ABC (env: DEFS, TAG, BSRC, TMO)
+bash formal/run_abc.sh <top> <A|B|M> <depth>      # one BMC job with ABC; M = A-vs-B miter (env: DEFS, TAG, ASRC, BSRC, TMO)
 bash formal/run_one.sh <top> <A|B> <depth>        # same job with yosys-smtbmc + z3 (cross-check engine)
+python3 harness/mutate_A.py --list               # list the mutation sites in DUT-A
 python3 formal/gen_templates.py                   # regenerate formT_* wrappers from template descriptions
 ```
 

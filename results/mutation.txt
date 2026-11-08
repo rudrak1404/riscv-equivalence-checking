@@ -1,0 +1,96 @@
+# Mutation analysis of the verification flow (DUT-A)
+
+sanity (unmutated copy m000): survived  (must be 'survived')
+mutants: 120, stillborn (do not compile): 0, valid: 120
+killed: 39/120 (32.5%)
+  by simulation: 39   by formal: 39   by both: 39   formal only: 0   simulation only: 0
+  formal template alu_sym_regs     kills 23  (unknown/timeout 0)
+  formal template mul_integration  kills 27  (unknown/timeout 0)
+  formal template branch           kills 25  (unknown/timeout 0)
+  formal template loadstore        kills 29  (unknown/timeout 0)
+  formal template x0               kills 14  (unknown/timeout 0)
+  formal template regfile          kills 29  (unknown/timeout 0)
+
+## Survivors (to be classified by inspection)
+
+m001 riscv_lsu.v:152 LCR||: `((opcode_opcode_i & `INST_LBU_MASK) == `INST_LBU) ||`  ->  `((opcode_opcode_i & `INST_LBU_MASK) == `INST_LBU) &&`
+m002 riscv_decoder.v:108 LCR||: `((opcode_i & `INST_CSRRCI_MASK) == `INST_CSRRCI)          ||`  ->  `((opcode_i & `INST_CSRRCI_MASK) == `INST_CSRRCI)          &&`
+m003 riscv_fetch.v:198 UOI~: `else if (branch_w && ~stall_w)`  ->  `else if (branch_w && stall_w)`
+m006 riscv_multiplier.v:97 BOR&|: `if ((opcode_opcode_i & `INST_MULHSU_MASK) == `INST_MULHSU)`  ->  `if ((opcode_opcode_i | `INST_MULHSU_MASK) == `INST_MULHSU)`
+m007 riscv_decoder.v:179 LCR||: `((opcode_i & `INST_ADD_MASK) == `INST_ADD)    ||`  ->  `((opcode_i & `INST_ADD_MASK) == `INST_ADD)    &&`
+m008 riscv_pipe_ctrl.v:422 BOR&|: `ctrl_wb_q       <= ctrl_e2_q & ~(1 << `PCINFO_RD_VALID);`  ->  `ctrl_wb_q       <= ctrl_e2_q | ~(1 << `PCINFO_RD_VALID);`
+m010 riscv_decoder.v:194 BOR&|: `((opcode_i & `INST_LHU_MASK) == `INST_LHU) ||`  ->  `((opcode_i | `INST_LHU_MASK) == `INST_LHU) ||`
+m012 riscv_alu.v:102 CST10: `if (alu_b_i[1] == 1'b1)`  ->  `if (alu_b_i[1] == 1'b0)`
+m015 riscv_decoder.v:86 LCR||: `((opcode_i & `INST_BNE_MASK) == `INST_BNE)                ||`  ->  `((opcode_i & `INST_BNE_MASK) == `INST_BNE)                &&`
+m017 riscv_decoder.v:201 BOR&|: `((opcode_i & `INST_JALR_MASK) == `INST_JALR) ||`  ->  `((opcode_i | `INST_JALR_MASK) == `INST_JALR) ||`
+m018 riscv_alu.v:148 CST10: `if (alu_b_i[3] == 1'b1)`  ->  `if (alu_b_i[3] == 1'b0)`
+m020 riscv_decoder.v:104 BOR&|: `((opcode_i & `INST_CSRRS_MASK) == `INST_CSRRS)            ||`  ->  `((opcode_i | `INST_CSRRS_MASK) == `INST_CSRRS)            ||`
+m021 riscv_lsu.v:500 AOR+-: `wr_ptr_q        <= wr_ptr_q + 1;`  ->  `wr_ptr_q        <= wr_ptr_q - 1;`
+m025 riscv_decoder.v:134 LCR||: `((opcode_i & `INST_SRAI_MASK) == `INST_SRAI)     ||`  ->  `((opcode_i & `INST_SRAI_MASK) == `INST_SRAI)     &&`
+m026 riscv_decoder.v:147 BOR&|: `((opcode_i & `INST_LB_MASK) == `INST_LB)         ||`  ->  `((opcode_i | `INST_LB_MASK) == `INST_LB)         ||`
+m029 riscv_decoder.v:120 LCR&&: `(enable_muldiv_i && (opcode_i & `INST_REMU_MASK) == `INST_REMU));`  ->  `(enable_muldiv_i || (opcode_i & `INST_REMU_MASK) == `INST_REMU));`
+m030 riscv_issue.v:396 LCR||: `if (lsu_stall_i || stall_w || div_pending_q || csr_pending_q)`  ->  `if (lsu_stall_i || stall_w && div_pending_q || csr_pending_q)`
+m032 riscv_decoder.v:89 BOR&|: `((opcode_i & `INST_BLTU_MASK) == `INST_BLTU)              ||`  ->  `((opcode_i | `INST_BLTU_MASK) == `INST_BLTU)              ||`
+m033 riscv_decoder.v:86 BOR&|: `((opcode_i & `INST_BNE_MASK) == `INST_BNE)                ||`  ->  `((opcode_i | `INST_BNE_MASK) == `INST_BNE)                ||`
+m034 riscv_decoder.v:207 ROR==: `((opcode_i & `INST_BGEU_MASK) == `INST_BGEU);`  ->  `((opcode_i & `INST_BGEU_MASK) != `INST_BGEU);`
+m036 riscv_decoder.v:101 ROR==: `((opcode_i & `INST_EBREAK_MASK) == `INST_EBREAK)          ||`  ->  `((opcode_i & `INST_EBREAK_MASK) != `INST_EBREAK)          ||`
+m038 riscv_decoder.v:142 BOR&|: `((opcode_i & `INST_XOR_MASK) == `INST_XOR)       ||`  ->  `((opcode_i | `INST_XOR_MASK) == `INST_XOR)       ||`
+m040 riscv_decoder.v:211 BOR&|: `((opcode_i & `INST_MULH_MASK) == `INST_MULH)   ||`  ->  `((opcode_i | `INST_MULH_MASK) == `INST_MULH)   ||`
+m041 riscv_decoder.v:180 LCR||: `((opcode_i & `INST_SUB_MASK) == `INST_SUB)    ||`  ->  `((opcode_i & `INST_SUB_MASK) == `INST_SUB)    &&`
+m045 riscv_fetch.v:166 LCR&&: `else if (icache_invalidate_o && !icache_accept_i)`  ->  `else if (icache_invalidate_o || !icache_accept_i)`
+m046 riscv_lsu.v:150 BOR&|: `((opcode_opcode_i & `INST_LH_MASK) == `INST_LH)  ||`  ->  `((opcode_opcode_i | `INST_LH_MASK) == `INST_LH)  ||`
+m047 riscv_decoder.v:182 BOR&|: `((opcode_i & `INST_SLTU_MASK) == `INST_SLTU)  ||`  ->  `((opcode_i | `INST_SLTU_MASK) == `INST_SLTU)  ||`
+m048 riscv_fetch.v:219 LCR&&: `else if (icache_rd_o && icache_accept_i)`  ->  `else if (icache_rd_o || icache_accept_i)`
+m049 riscv_decoder.v:162 BOR&|: `((opcode_i & `INST_CSRRS_MASK) == `INST_CSRRS)   ||`  ->  `((opcode_i | `INST_CSRRS_MASK) == `INST_CSRRS)   ||`
+m051 riscv_decoder.v:66 BOR&|: `((opcode_i & `INST_ORI_MASK) == `INST_ORI)                ||`  ->  `((opcode_i | `INST_ORI_MASK) == `INST_ORI)                ||`
+m052 riscv_decoder.v:179 ROR==: `((opcode_i & `INST_ADD_MASK) == `INST_ADD)    ||`  ->  `((opcode_i & `INST_ADD_MASK) != `INST_ADD)    ||`
+m053 riscv_decoder.v:227 LCR||: `((opcode_i & `INST_CSRRWI_MASK) == `INST_CSRRWI)          ||`  ->  `((opcode_i & `INST_CSRRWI_MASK) == `INST_CSRRWI)          &&`
+m056 riscv_exec.v:165 BOR&|: `else if ((opcode_opcode_i & `INST_SLTU_MASK) == `INST_SLTU) // sltu`  ->  `else if ((opcode_opcode_i | `INST_SLTU_MASK) == `INST_SLTU) // sltu`
+m057 riscv_multiplier.v:99 BOR&|: `else if ((opcode_opcode_i & `INST_MULH_MASK) == `INST_MULH)`  ->  `else if ((opcode_opcode_i | `INST_MULH_MASK) == `INST_MULH)`
+m058 riscv_lsu.v:162 ROR==: `((opcode_opcode_i & `INST_SW_MASK) == `INST_SW));`  ->  `((opcode_opcode_i & `INST_SW_MASK) != `INST_SW));`
+m059 riscv_exec.v:337 CST10: `branch_taken_r      = 1'b1;`  ->  `branch_taken_r      = 1'b0;`
+m060 riscv_pipe_ctrl.v:186 UOI~: `ctrl_e1_q[`PCINFO_STORE]    <= issue_lsu_i & ~issue_rd_valid_i & ~take_interrupt_i;`  ->  `ctrl_e1_q[`PCINFO_STORE]    <= issue_lsu_i & ~issue_rd_valid_i & take_interrupt_i;`
+m061 riscv_decoder.v:185 LCR||: `((opcode_i & `INST_AND_MASK) == `INST_AND)    ||`  ->  `((opcode_i & `INST_AND_MASK) == `INST_AND)    &&`
+m063 riscv_lsu.v:171 LCR||: `wire req_sw_lw_w = ((opcode_opcode_i & `INST_SW_MASK) == `INST_SW) || ((opcode_opcode_i & `INST_LW_MASK) == `INST_LW) || ((opcode_opcode_i & `INST_LWU_MASK) == `INST_LWU);`  ->  `wire req_sw_lw_w = ((opcode_opcode_i & `INST_SW_MASK) == `INST_SW) || ((opcode_opcode_i & `INST_LW_MASK) == `INST_LW) && ((opcode_opcode_i & `INST_LWU_MASK) == `INST_LWU);`
+m064 riscv_decoder.v:229 LCR||: `((opcode_i & `INST_CSRRCI_MASK) == `INST_CSRRCI)          ||`  ->  `((opcode_i & `INST_CSRRCI_MASK) == `INST_CSRRCI)          &&`
+m065 riscv_multiplier.v:126 LCR&&: `else if (opcode_valid_i && mult_inst_w)`  ->  `else if (opcode_valid_i || mult_inst_w)`
+m066 riscv_lsu.v:154 BOR&|: `((opcode_opcode_i & `INST_LWU_MASK) == `INST_LWU));`  ->  `((opcode_opcode_i | `INST_LWU_MASK) == `INST_LWU));`
+m067 riscv_decoder.v:206 BOR&|: `((opcode_i & `INST_BLTU_MASK) == `INST_BLTU) ||`  ->  `((opcode_i | `INST_BLTU_MASK) == `INST_BLTU) ||`
+m068 riscv_decoder.v:219 BOR&|: `((opcode_i & `INST_REMU_MASK) == `INST_REMU));`  ->  `((opcode_i | `INST_REMU_MASK) == `INST_REMU));`
+m069 riscv_pipe_ctrl.v:375 CST01: `csr_wr_wb_q     <= 1'b0;`  ->  `csr_wr_wb_q     <= 1'b1;`
+m070 riscv_decoder.v:62 ROR==: `~(((opcode_i & `INST_ANDI_MASK) == `INST_ANDI)             ||`  ->  `~(((opcode_i & `INST_ANDI_MASK) != `INST_ANDI)             ||`
+m071 riscv_decoder.v:165 LCR||: `((opcode_i & `INST_CSRRSI_MASK) == `INST_CSRRSI) ||`  ->  `((opcode_i & `INST_CSRRSI_MASK) == `INST_CSRRSI) &&`
+m072 riscv_decoder.v:100 LCR||: `((opcode_i & `INST_ECALL_MASK) == `INST_ECALL)            ||`  ->  `((opcode_i & `INST_ECALL_MASK) == `INST_ECALL)            &&`
+m073 riscv_pipe_ctrl.v:422 UOI~: `ctrl_wb_q       <= ctrl_e2_q & ~(1 << `PCINFO_RD_VALID);`  ->  `ctrl_wb_q       <= ctrl_e2_q & (1 << `PCINFO_RD_VALID);`
+m076 riscv_decoder.v:187 BOR&|: `((opcode_i & `INST_SRL_MASK) == `INST_SRL)    ||`  ->  `((opcode_i | `INST_SRL_MASK) == `INST_SRL)    ||`
+m077 riscv_lsu.v:399 LCR&&: `if (load_signed_r && wb_result_r[7])`  ->  `if (load_signed_r || wb_result_r[7])`
+m078 riscv_decoder.v:91 ROR==: `((opcode_i & `INST_LB_MASK) == `INST_LB)                  ||`  ->  `((opcode_i & `INST_LB_MASK) != `INST_LB)                  ||`
+m080 riscv_alu.v:138 ROR==: `if (alu_b_i[1] == 1'b1)`  ->  `if (alu_b_i[1] != 1'b1)`
+m081 riscv_exec.v:213 BOR&|: `else if ((opcode_opcode_i & `INST_SRLI_MASK) == `INST_SRLI) // srli`  ->  `else if ((opcode_opcode_i | `INST_SRLI_MASK) == `INST_SRLI) // srli`
+m084 riscv_pipe_ctrl.v:186 UOI~: `ctrl_e1_q[`PCINFO_STORE]    <= issue_lsu_i & ~issue_rd_valid_i & ~take_interrupt_i;`  ->  `ctrl_e1_q[`PCINFO_STORE]    <= issue_lsu_i & issue_rd_valid_i & ~take_interrupt_i;`
+m086 riscv_decoder.v:136 BOR&|: `((opcode_i & `INST_ANDI_MASK) == `INST_ANDI)     ||`  ->  `((opcode_i | `INST_ANDI_MASK) == `INST_ANDI)     ||`
+m087 riscv_lsu.v:356 UOI~: `,.push_i(((mem_rd_o || (|mem_wr_o) || mem_writeback_o || mem_invalidate_o || mem_flush_o) && mem_accept_i) || (mem_unaligned_e1_q && ~delay_lsu_e2_w))`  ->  `,.push_i(((mem_rd_o || (|mem_wr_o) || mem_writeback_o || mem_invalidate_o || mem_flush_o) && mem_accept_i) || (mem_unaligned_e1_q && delay_lsu_e2_w))`
+m088 riscv_decoder.v:67 BOR&|: `((opcode_i & `INST_XORI_MASK) == `INST_XORI)              ||`  ->  `((opcode_i | `INST_XORI_MASK) == `INST_XORI)              ||`
+m089 riscv_decoder.v:231 BOR&|: `((opcode_i & `INST_FENCE_MASK) == `INST_FENCE)            ||`  ->  `((opcode_i | `INST_FENCE_MASK) == `INST_FENCE)            ||`
+m090 riscv_decoder.v:217 LCR||: `((opcode_i & `INST_DIVU_MASK) == `INST_DIVU) ||`  ->  `((opcode_i & `INST_DIVU_MASK) == `INST_DIVU) &&`
+m094 riscv_exec.v:219 ROR==: `else if ((opcode_opcode_i & `INST_SRAI_MASK) == `INST_SRAI) // srai`  ->  `else if ((opcode_opcode_i & `INST_SRAI_MASK) != `INST_SRAI) // srai`
+m095 riscv_decoder.v:88 LCR||: `((opcode_i & `INST_BGE_MASK) == `INST_BGE)                ||`  ->  `((opcode_i & `INST_BGE_MASK) == `INST_BGE)                &&`
+m096 riscv_decoder.v:106 LCR||: `((opcode_i & `INST_CSRRWI_MASK) == `INST_CSRRWI)          ||`  ->  `((opcode_i & `INST_CSRRWI_MASK) == `INST_CSRRWI)          &&`
+m097 riscv_decoder.v:207 BOR&|: `((opcode_i & `INST_BGEU_MASK) == `INST_BGEU);`  ->  `((opcode_i | `INST_BGEU_MASK) == `INST_BGEU);`
+m100 riscv_pipe_ctrl.v:169 CST01: `valid_e1_q      <= 1'b0;`  ->  `valid_e1_q      <= 1'b1;`
+m101 riscv_decoder.v:67 ROR==: `((opcode_i & `INST_XORI_MASK) == `INST_XORI)              ||`  ->  `((opcode_i & `INST_XORI_MASK) != `INST_XORI)              ||`
+m102 riscv_decoder.v:204 ROR==: `((opcode_i & `INST_BLT_MASK) == `INST_BLT)   ||`  ->  `((opcode_i & `INST_BLT_MASK) != `INST_BLT)   ||`
+m103 riscv_lsu.v:303 CST01: `mem_cacheable_q    <= 1'b0;`  ->  `mem_cacheable_q    <= 1'b1;`
+m104 riscv_exec.v:369 BOR&|: `else if ((opcode_opcode_i & `INST_BGEU_MASK) == `INST_BGEU) // bgeu`  ->  `else if ((opcode_opcode_i | `INST_BGEU_MASK) == `INST_BGEU) // bgeu`
+m105 riscv_decoder.v:72 ROR==: `((opcode_i & `INST_AUIPC_MASK) == `INST_AUIPC)            ||`  ->  `((opcode_i & `INST_AUIPC_MASK) != `INST_AUIPC)            ||`
+m106 riscv_decoder.v:143 BOR&|: `((opcode_i & `INST_SRL_MASK) == `INST_SRL)       ||`  ->  `((opcode_i | `INST_SRL_MASK) == `INST_SRL)       ||`
+m107 riscv_issue.v:415 BOR&|: `assign div_opcode_valid_o   = enable_muldiv_w & opcode_issue_r;`  ->  `assign div_opcode_valid_o   = enable_muldiv_w | opcode_issue_r;`
+m108 riscv_lsu.v:337 LCR||: `assign stall_o          = ((mem_writeback_o || mem_invalidate_o || mem_flush_o || mem_rd_o || mem_wr_o != 4'b0) && !mem_accept_i) || delay_lsu_e2_w || mem_unaligned_e1_q;`  ->  `assign stall_o          = ((mem_writeback_o || mem_invalidate_o || mem_flush_o || mem_rd_o && mem_wr_o != 4'b0) && !mem_accept_i) || delay_lsu_e2_w || mem_unaligned_e1_q;`
+m109 riscv_decoder.v:173 ROR==: `((opcode_i & `INST_XORI_MASK) == `INST_XORI)  ||`  ->  `((opcode_i & `INST_XORI_MASK) != `INST_XORI)  ||`
+m110 riscv_lsu.v:172 LCR||: `wire req_sh_lh_w = ((opcode_opcode_i & `INST_SH_MASK) == `INST_SH) || ((opcode_opcode_i & `INST_LH_MASK) == `INST_LH) || ((opcode_opcode_i & `INST_LHU_MASK) == `INST_LHU);`  ->  `wire req_sh_lh_w = ((opcode_opcode_i & `INST_SH_MASK) == `INST_SH) || ((opcode_opcode_i & `INST_LH_MASK) == `INST_LH) && ((opcode_opcode_i & `INST_LHU_MASK) == `INST_LHU);`
+m114 riscv_decoder.v:203 ROR==: `((opcode_i & `INST_BNE_MASK) == `INST_BNE)   ||`  ->  `((opcode_i & `INST_BNE_MASK) != `INST_BNE)   ||`
+m115 riscv_pipe_ctrl.v:392 CST01: `csr_wr_wb_q     <= 1'b0;`  ->  `csr_wr_wb_q     <= 1'b1;`
+m117 riscv_lsu.v:356 LCR||: `,.push_i(((mem_rd_o || (|mem_wr_o) || mem_writeback_o || mem_invalidate_o || mem_flush_o) && mem_accept_i) || (mem_unaligned_e1_q && ~delay_lsu_e2_w))`  ->  `,.push_i(((mem_rd_o || (|mem_wr_o) || mem_writeback_o || mem_invalidate_o && mem_flush_o) && mem_accept_i) || (mem_unaligned_e1_q && ~delay_lsu_e2_w))`
+m118 riscv_decode.v:92 BOR|&: `wire [31:0] fetch_in_instr_w = (fetch_in_fault_page_i | fetch_in_fault_fetch_i) ? 32'b0 : fetch_in_instr_i;`  ->  `wire [31:0] fetch_in_instr_w = (fetch_in_fault_page_i & fetch_in_fault_fetch_i) ? 32'b0 : fetch_in_instr_i;`
+m119 riscv_lsu.v:153 BOR&|: `((opcode_opcode_i & `INST_LHU_MASK) == `INST_LHU) ||`  ->  `((opcode_opcode_i | `INST_LHU_MASK) == `INST_LHU) ||`
+m120 riscv_exec.v:326 BOR&|: `if ((opcode_opcode_i & `INST_JAL_MASK) == `INST_JAL) // jal`  ->  `if ((opcode_opcode_i | `INST_JAL_MASK) == `INST_JAL) // jal`

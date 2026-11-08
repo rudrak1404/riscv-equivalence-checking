@@ -1,3 +1,3 @@
-## run: top=formR_B core=B depth=88 engine=bmc3 defs='-DNOMUL -DNEG' bsrc='orig'
-Output 0 of miter "/home/rudra/formal/build/formR_B_NEG_abc" was asserted in frame 83. Time =     3.59 sec
+## run: top=formR_B core=B depth=88 engine=bmc3 defs='-DNOMUL -DNEG' asrc='orig' bsrc='orig'
+Output 0 of miter "/home/rudra/formal/build/formR_B_NEG_abc" was asserted in frame 83. Time =     3.90 sec
 ##   Status: FAILED

@@ -1,3 +1,3 @@
-## run: top=formT_LU_A core=A depth=55 engine=bmc3 defs='' bsrc='orig'
-No output asserted in 55 frames. Resource limit reached (conf limit 0). Time =     4.21 sec
+## run: top=formT_LU_A core=A depth=55 engine=bmc3 defs='' asrc='orig' bsrc='orig'
+No output asserted in 55 frames. Resource limit reached (conf limit 0). Time =     4.66 sec
 ##   Status: PASSED (bounded)

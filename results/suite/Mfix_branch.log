@@ -1,0 +1,3 @@
+## run: top=formT_BR_M core=M depth=152 engine=bmc3 defs='' asrc='orig' bsrc='/home/rudra/formal/build/jasonlin_fixed'
+No output asserted in 152 frames. Resource limit reached (conf limit 0). Time =    63.83 sec
+##   Status: PASSED (bounded)

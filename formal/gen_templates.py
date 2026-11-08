@@ -78,6 +78,120 @@ TEMPLATES = {
         exp="32'd0",
         exp_neg="32'd1",
     ),
+    # register-file path (added after mutation analysis showed that every other template reads its operands
+    # through the bypass network): addi xa,i1; addi xb,i2; sw xb,off; gap nops (0-4); add xd,xa,xb; sw xd,0
+    # gap >= 3 forces both operands to come from the register file array; the symbolic store offset lets the
+    # solver aim a mis-decoded store (whose rd field is off[4:0]) at xa or xb.
+    "RF": dict(
+        decls="""
+  (* anyconst *) wire [11:0] i1;
+  (* anyconst *) wire [11:0] i2;
+  (* anyconst *) wire [4:0]  ra;
+  (* anyconst *) wire [4:0]  rb;
+  (* anyconst *) wire [4:0]  rd;
+  (* anyconst *) wire [2:0]  offw;   // store word offset 1..7 (byte offset 4..28)
+  (* anyconst *) wire [2:0]  gap;    // nops between the store and the add (0..4)
+""",
+        assumes="""
+  always @* assume (ra != 0 && rb != 0 && rd != 0 && offw != 0 && gap <= 3'd4);
+""",
+        nw_max=9,
+        word="""
+  function [31:0] word(input [4:0] k);
+    reg [11:0] off; reg [3:0] g;
+    begin
+      off = {7'd0, offw, 2'b00}; g = {1'b0, gap};
+      if (k == 0) word = {i1, 5'd0, 3'b000, ra, 7'h13};                           // addi xa,x0,i1
+      else if (k == 1) word = {i2, 5'd0, 3'b000, rb, 7'h13};                      // addi xb,x0,i2
+      else if (k == 2) word = {off[11:5], rb, 5'd0, 3'b010, off[4:0], 7'h23};     // sw xb,off(x0)
+      else if (k < 3 + g) word = 32'h00000013;                                    // gap nops
+      else if (k == 3 + g) word = {7'h00, rb, ra, 3'b000, rd, 7'h33};             // add xd,xa,xb
+      else if (k == 4 + g) word = {7'd0, rd, 5'd0, 3'b010, 5'd0, 7'h23};          // sw xd,0(x0)
+      else word = 32'h00000013;
+    end
+  endfunction
+  wire [4:0] nw = 5'd5 + {2'b0, gap};
+""",
+        # xa holds i2 if ra == rb (second addi overwrites it)
+        exp="(ra == rb ? {{20{i2[11]}}, i2} : {{20{i1[11]}}, i1}) + {{20{i2[11]}}, i2}",
+        exp_neg="(ra == rb ? {{20{i2[11]}}, i2} : {{20{i1[11]}}, i1}) + {{20{i2[11]}}, i2} + 32'd1",
+    ),
+    # ALU ops with symbolic registers: addi xa,i1; addi xb,i2; OP xd,xa,xb; sw xd,0  (miter only; formR_* are the
+    # per-core versions).  -DNOMUL: ADD/SUB/AND/OR.  -DSMALLOPS: all five ops incl. MUL, operands in [-8,7].
+    "ALU": dict(
+        kinds=("M",),
+        decls="""
+  (* anyconst *) wire [11:0] i1;
+  (* anyconst *) wire [11:0] i2;
+  (* anyconst *) wire [2:0]  opsel;
+  (* anyconst *) wire [4:0]  ra;
+  (* anyconst *) wire [4:0]  rb;
+  (* anyconst *) wire [4:0]  rd;
+""",
+        assumes="""
+  always @* assume (ra != 0 && rb != 0 && rd != 0);
+`ifdef NOMUL
+  always @* assume (opsel <= 3'd3);
+`else
+  always @* assume (opsel <= 3'd4);
+`endif
+`ifdef SMALLOPS
+  always @* assume ((i1[11:3] == 9'h000 || i1[11:3] == 9'h1FF) && (i2[11:3] == 9'h000 || i2[11:3] == 9'h1FF));
+`endif
+""",
+        nw_max=4,
+        word="""
+  function [31:0] word(input [4:0] k);
+    reg [6:0] f7; reg [2:0] f3;
+    begin
+      case (opsel)
+        3'd0: begin f7 = 7'h00; f3 = 3'd0; end   // ADD
+        3'd1: begin f7 = 7'h20; f3 = 3'd0; end   // SUB
+        3'd2: begin f7 = 7'h00; f3 = 3'd7; end   // AND
+        3'd3: begin f7 = 7'h00; f3 = 3'd6; end   // OR
+        default: begin f7 = 7'h01; f3 = 3'd0; end // MUL
+      endcase
+      if (k == 0) word = {i1, 5'd0, 3'b000, ra, 7'h13};                           // addi xa,x0,i1
+      else if (k == 1) word = {i2, 5'd0, 3'b000, rb, 7'h13};                      // addi xb,x0,i2
+      else if (k == 2) word = {f7, rb, ra, f3, rd, 7'h33};                        // OP xd,xa,xb
+      else if (k == 3) word = {7'd0, rd, 5'd0, 3'b010, 5'd0, 7'h23};              // sw xd,0(x0)
+      else word = 32'h00000013;
+    end
+  endfunction
+  wire [4:0] nw = 5'd4;
+""",
+        exp="32'd0", exp_neg="32'd0",           # not used: the miter compares A with B directly
+    ),
+    # branch: addi x1,i1; addi x2,i2; gap nops; beq x1,x2,+12; addi x5,7; addi x6,8; add x7,x5,x6; sw x7,0
+    "BR": dict(
+        kinds=("M",),
+        decls="""
+  (* anyconst *) wire [11:0] i1;
+  (* anyconst *) wire [11:0] i2;
+  (* anyconst *) wire [1:0]  gap;    // nops between the producer of x2 and the BEQ
+""",
+        assumes="",
+        nw_max=10,
+        word="""
+  function [31:0] word(input [4:0] k);
+    reg [3:0] g;
+    begin
+      g = {2'b0, gap};
+      if (k == 0) word = {i1, 5'd0, 3'b000, 5'd1, 7'h13};                         // addi x1,x0,i1
+      else if (k == 1) word = {i2, 5'd0, 3'b000, 5'd2, 7'h13};                    // addi x2,x0,i2
+      else if (k < 2 + g) word = 32'h00000013;                                    // gap nops
+      else if (k == 2 + g) word = 32'h00208663;                                   // beq x1,x2,+12
+      else if (k == 3 + g) word = 32'h00700293;                                   // addi x5,x0,7
+      else if (k == 4 + g) word = 32'h00800313;                                   // addi x6,x0,8
+      else if (k == 5 + g) word = 32'h006283B3;                                   // add x7,x5,x6
+      else if (k == 6 + g) word = 32'h00702023;                                   // sw x7,0(x0)
+      else word = 32'h00000013;
+    end
+  endfunction
+  wire [4:0] nw = 5'd7 + {3'b0, gap};
+""",
+        exp="32'd0", exp_neg="32'd0",
+    ),
 }
 
 B_CLK = """  reg clk = 0;
@@ -166,10 +280,35 @@ def emit(name, t):
     loadable = " && ".join(f"ok_bytes(word({i}))" for i in range(t["nw_max"]))
     b = (hdr + f"module formT_{name}_B();\n" + B_CLK + t["decls"] + t["assumes"] + t["word"] + exp +
          f"  localparam [7:0] T = 8'd{tb};\n" + B_BODY.replace("LOADABLE", loadable) + "endmodule\n")
-    for core, src in (("A", a), ("B", b)):
-        with open(os.path.join(HERE, f"formT_{name}_{core}.v"), "w", newline="\n") as f:
-            f.write(src)
-    return ta + 4, 2 * (tb + 6)               # B depth in half-cycle steps (clk2fflogic)
+    m = (hdr + f"module formT_{name}_M();\n" + B_CLK + t["decls"] + t["assumes"] + t["word"] +
+         f"  localparam [7:0] TA = 8'd{ta};\n  localparam [7:0] T = 8'd{tb};\n" + miter_body(loadable) + "endmodule\n")
+    for core, src in (("A", a), ("B", b), ("M", m)):
+        if core in t.get("kinds", ("A", "B", "M")):
+            with open(os.path.join(HERE, f"formT_{name}_{core}.v"), "w", newline="\n") as f:
+                f.write(src)
+    return ta + 4, 2 * (tb + 6)               # B and M depths in half-cycle steps (clk2fflogic)
+
+
+def miter_body(loadable):
+    """Both cores in one module on the same symbolic program; assert they store the same result.
+    The A and B bodies are reused unchanged except: one shared cycle counter, per-side names for the captured
+    result and the instance, and a single equality assertion instead of the two specification assertions."""
+    import re
+    cnt_decl, cnt_inc = "  reg [7:0] cnt = 0;\n", "    cnt <= (cnt == 8'hFF) ? cnt : cnt + 1;\n"
+    a = A_BODY.replace(cnt_decl, "").replace(cnt_inc, "")
+    a = a.replace("  always @* if (cnt == TA) assert (got && res == exp);\n", "")
+    a = re.sub(r"\bres\b", "a_res", re.sub(r"\bgot\b", "a_got", a)).replace(") dut(", ") dut_a(")
+    b = B_BODY.replace(cnt_decl, "").replace(cnt_inc, "").replace("LOADABLE", loadable)
+    b = b.replace("  always @* if (cnt == T + 4) assert (res == exp);\n", "")
+    b = re.sub(r"\bres\b", "b_res", b).replace("  CPU dut(", "  CPU dut_b(")
+    for body in (a, b):                       # every rewrite above must have applied
+        assert "assert (" not in body and "cnt <=" not in body and "reg [7:0] cnt" not in body
+    return ("  reg [7:0] cnt = 0;\n  always @(posedge clk) cnt <= (cnt == 8'hFF) ? cnt : cnt + 1;\n" + a + b +
+            "`ifdef NEG\n"
+            "  always @* if (cnt == T + 4) assert (a_got && a_res + 32'd1 == b_res);   // negative control: must FAIL\n"
+            "`else\n"
+            "  always @* if (cnt == T + 4) assert (a_got && a_res == b_res);   // A and B store the same value\n"
+            "`endif\n")
 
 
 if __name__ == "__main__":

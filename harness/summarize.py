@@ -28,7 +28,7 @@ for name in ("biased", "nobias", "x0"):
     for k in tot: tot[k] += s[k]
     out.append(f"| {name} | {s['n']} | {pct(s['A_ok'], s['n'])} | {pct(s['B_ok'], s['n'])} | "
                f"{pct(s['AB_eq'], s['n'])} | {pct(s['Bfix_ok'], s['n'])} |")
-out.append(f"| **total** | {tot['n']} | {pct(tot['A_ok'], tot['n'])} | {pct(tot['B_ok'], tot['n'])} | "
+out.append(f"| total | {tot['n']} | {pct(tot['A_ok'], tot['n'])} | {pct(tot['B_ok'], tot['n'])} | "
            f"{pct(tot['AB_eq'], tot['n'])} | {pct(tot['Bfix_ok'], tot['n'])} |")
 
 out += ["", "## Root-cause attribution of every B failure", "", "```", read("attribution.txt"), "```"]
@@ -42,5 +42,7 @@ mism = [l for l in lines if "MISMATCH" in l]
 out += ["", "## Formal suite (expected vs actual)", "",
         f"{len(lines)} jobs, {len(mism)} mismatches against the expected outcome.", "", "```", fs, "```"]
 if mism:
-    out += ["", "**MISMATCHES:**", "", "```", *mism, "```"]
+    out += ["", "Mismatches:", "", "```", *mism, "```"]
+out += ["", "## Mutation analysis (mutants of DUT-A)", "", "```", read("mutation.txt").split("## Survivors")[0].rstrip(), "```",
+        "", "### Classification of the survivors", "", "```", read("mutation_classified.txt").split("## Detail")[0].rstrip(), "```"]
 print("\n".join(out))

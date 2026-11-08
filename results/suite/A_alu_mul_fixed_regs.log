@@ -1,2 +1,2 @@
-## run: top=formA core=A depth=34 engine=bmc3 defs='' bsrc='orig'
+## run: top=formA core=A depth=34 engine=bmc3 defs='' asrc='orig' bsrc='orig'
 ##   Status: UNKNOWN/TIMEOUT

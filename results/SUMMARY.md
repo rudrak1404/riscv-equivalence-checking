@@ -7,7 +7,7 @@
 | biased | 3200 | 3200/3200 (100.0%) | 2452/3200 (76.6%) | 2452/3200 (76.6%) | 3200/3200 (100.0%) |
 | nobias | 1000 | 1000/1000 (100.0%) | 914/1000 (91.4%) | 914/1000 (91.4%) | 1000/1000 (100.0%) |
 | x0 | 1000 | 1000/1000 (100.0%) | 665/1000 (66.5%) | 665/1000 (66.5%) | 1000/1000 (100.0%) |
-| **total** | 5200 | 5200/5200 (100.0%) | 4031/5200 (77.5%) | 4031/5200 (77.5%) | 5200/5200 (100.0%) |
+| total | 5200 | 5200/5200 (100.0%) | 4031/5200 (77.5%) | 4031/5200 (77.5%) | 5200/5200 (100.0%) |
 
 ## Root-cause attribution of every B failure
 
@@ -69,49 +69,101 @@ LOADER_FF_BYTE   Bfix==gold False  ['x1:00000000!=ffffffff']
 
 ## Formal suite (expected vs actual)
 
-42 jobs, 0 mismatches against the expected outcome.
+60 jobs, 0 mismatches against the expected outcome.
 
 ```
-A_alu_fixed_regs         expect=PASS got=PASS    OK          21s  PASSED (bounded)
-A_alu_fixed_regs_NEG     expect=FAIL got=FAIL    OK          21s  FAILED
-A_alu_mul_fixed_regs     expect=UNKNOWN got=UNKNOWN OK        1819s  UNKNOWN/TIMEOUT
-A_alu_mul_sym_regs       expect=UNKNOWN got=UNKNOWN OK        1819s  UNKNOWN/TIMEOUT
-A_alu_sym_regs           expect=PASS got=PASS    OK          21s  PASSED (bounded)
-A_alu_sym_regs_NEG       expect=FAIL got=FAIL    OK          21s  FAILED
-A_branch                 expect=PASS got=PASS    OK          20s  PASSED (bounded)
-A_branch_NEG             expect=FAIL got=FAIL    OK          19s  FAILED
-A_loadstore              expect=PASS got=PASS    OK          29s  PASSED (bounded)
-A_loadstore_NEG          expect=FAIL got=FAIL    OK          27s  FAILED
-A_mul_integration        expect=PASS got=PASS    OK          22s  PASSED (bounded)
-A_mul_integration_NEG    expect=FAIL got=FAIL    OK          21s  FAILED
-A_x0                     expect=PASS got=PASS    OK          25s  PASSED (bounded)
-A_x0_NEG                 expect=FAIL got=FAIL    OK          26s  FAILED
-B_alu_fixed_regs         expect=PASS got=PASS    OK          28s  PASSED (bounded)
-B_alu_fixed_regs_NEG     expect=FAIL got=FAIL    OK          26s  FAILED
-B_alu_mul_fixed_regs     expect=UNKNOWN got=UNKNOWN OK        1821s  UNKNOWN/TIMEOUT
-B_alu_mul_sym_regs       expect=UNKNOWN got=UNKNOWN OK        1825s  UNKNOWN/TIMEOUT
-B_alu_sym_regs           expect=PASS got=PASS    OK          33s  PASSED (bounded)
-B_alu_sym_regs_NEG       expect=FAIL got=FAIL    OK          28s  FAILED
-B_branch_all             expect=FAIL got=FAIL    OK          33s  FAILED
-B_branch_eq_far          expect=PASS got=PASS    OK          33s  PASSED (bounded)
+A_alu_fixed_regs         expect=PASS got=PASS    OK          19s  PASSED (bounded)
+A_alu_fixed_regs_NEG     expect=FAIL got=FAIL    OK          19s  FAILED
+A_alu_mul_fixed_regs     expect=UNKNOWN got=UNKNOWN OK       22319s  UNKNOWN/TIMEOUT
+A_alu_mul_sym_regs       expect=UNKNOWN got=UNKNOWN OK       22318s  UNKNOWN/TIMEOUT
+A_alu_sym_regs           expect=PASS got=PASS    OK          20s  PASSED (bounded)
+A_alu_sym_regs_NEG       expect=FAIL got=FAIL    OK          19s  FAILED
+A_branch                 expect=PASS got=PASS    OK          21s  PASSED (bounded)
+A_branch_NEG             expect=FAIL got=FAIL    OK          20s  FAILED
+A_loadstore              expect=PASS got=PASS    OK          31s  PASSED (bounded)
+A_loadstore_NEG          expect=FAIL got=FAIL    OK          28s  FAILED
+A_mul_integration        expect=PASS got=PASS    OK          21s  PASSED (bounded)
+A_mul_integration_NEG    expect=FAIL got=FAIL    OK          19s  FAILED
+A_regfile                expect=PASS got=PASS    OK        8278s  PASSED (bounded)
+A_regfile_NEG            expect=FAIL got=FAIL    OK          37s  FAILED
+A_x0                     expect=PASS got=PASS    OK          27s  PASSED (bounded)
+A_x0_NEG                 expect=FAIL got=FAIL    OK          27s  FAILED
+B_alu_fixed_regs         expect=PASS got=PASS    OK          29s  PASSED (bounded)
+B_alu_fixed_regs_NEG     expect=FAIL got=FAIL    OK          27s  FAILED
+B_alu_mul_fixed_regs     expect=UNKNOWN got=UNKNOWN OK       22327s  UNKNOWN/TIMEOUT
+B_alu_mul_sym_regs       expect=UNKNOWN got=UNKNOWN OK       22325s  UNKNOWN/TIMEOUT
+B_alu_sym_regs           expect=PASS got=PASS    OK          36s  PASSED (bounded)
+B_alu_sym_regs_NEG       expect=FAIL got=FAIL    OK          29s  FAILED
+B_branch_all             expect=FAIL got=FAIL    OK          36s  FAILED
+B_branch_eq_far          expect=PASS got=PASS    OK          34s  PASSED (bounded)
 B_branch_eq_far_NEG      expect=FAIL got=FAIL    OK          34s  FAILED
-B_branch_eq_near_D3      expect=FAIL got=FAIL    OK          32s  FAILED
-B_branch_ne_D2           expect=FAIL got=FAIL    OK          36s  FAILED
-B_loadstore              expect=PASS got=PASS    OK         267s  PASSED (bounded)
-B_loadstore_NEG          expect=FAIL got=FAIL    OK          34s  FAILED
-B_mul_integration        expect=PASS got=PASS    OK          30s  PASSED (bounded)
-B_mul_integration_NEG    expect=FAIL got=FAIL    OK          31s  FAILED
+B_branch_eq_near_D3      expect=FAIL got=FAIL    OK          34s  FAILED
+B_branch_ne_D2           expect=FAIL got=FAIL    OK          37s  FAILED
+B_loadstore              expect=PASS got=PASS    OK       20814s  PASSED (bounded)
+B_loadstore_NEG          expect=FAIL got=FAIL    OK          36s  FAILED
+B_mul_integration        expect=PASS got=PASS    OK          32s  PASSED (bounded)
+B_mul_integration_NEG    expect=FAIL got=FAIL    OK          30s  FAILED
+B_regfile                expect=PASS got=PASS    OK       18919s  PASSED (bounded)
+B_regfile_NEG            expect=FAIL got=FAIL    OK          54s  FAILED
 B_x0_D1                  expect=FAIL got=FAIL    OK          37s  FAILED
-Bfix_alu_sym_regs        expect=PASS got=PASS    OK          36s  PASSED (bounded)
-Bfix_branch_all          expect=PASS got=PASS    OK          43s  PASSED (bounded)
-Bfix_branch_all_NEG      expect=FAIL got=FAIL    OK          35s  FAILED
-Bfix_loadstore           expect=PASS got=PASS    OK         210s  PASSED (bounded)
-Bfix_x0                  expect=PASS got=PASS    OK          37s  PASSED (bounded)
-Bfix_x0_NEG              expect=FAIL got=FAIL    OK          33s  FAILED
-leaf_alu                 expect=PASS got=PASS    OK           1s  PASSED (proof)
-leaf_alu_NEG             expect=FAIL got=FAIL    OK           1s  FAILED
-leaf_mul                 expect=PASS got=PASS    OK           1s  PASSED
-leaf_mul_NEG             expect=FAIL got=FAIL    OK           1s  FAILED
-sanity_anyconst_const    expect=PASS got=PASS    OK           3s  PASSED (bounded)
-sanity_anyconst_free     expect=FAIL got=FAIL    OK           3s  FAILED
+Bfix_alu_sym_regs        expect=PASS got=PASS    OK          39s  PASSED (bounded)
+Bfix_branch_all          expect=PASS got=PASS    OK       12874s  PASSED (bounded)
+Bfix_branch_all_NEG      expect=FAIL got=FAIL    OK       12861s  FAILED
+Bfix_loadstore           expect=PASS got=PASS    OK        7941s  PASSED (bounded)
+Bfix_x0                  expect=PASS got=PASS    OK       12871s  PASSED (bounded)
+Bfix_x0_NEG              expect=FAIL got=FAIL    OK          34s  FAILED
+M_alu_sym_regs           expect=PASS got=PASS    OK         120s  PASSED (bounded)
+M_alu_sym_regs_NEG       expect=FAIL got=FAIL    OK         125s  FAILED
+M_branch                 expect=FAIL got=FAIL    OK         148s  FAILED
+M_loadstore              expect=PASS got=PASS    OK         899s  PASSED (bounded)
+M_loadstore_NEG          expect=FAIL got=FAIL    OK         219s  FAILED
+M_mul_integration        expect=PASS got=PASS    OK         150s  PASSED (bounded)
+M_mul_integration_NEG    expect=FAIL got=FAIL    OK         119s  FAILED
+M_regfile                expect=PASS got=PASS    OK       12662s  PASSED (bounded)
+M_regfile_NEG            expect=FAIL got=FAIL    OK         127s  FAILED
+M_x0                     expect=FAIL got=FAIL    OK         178s  FAILED
+Mfix_branch              expect=PASS got=PASS    OK         217s  PASSED (bounded)
+Mfix_branch_NEG          expect=FAIL got=FAIL    OK         228s  FAILED
+Mfix_x0                  expect=PASS got=PASS    OK         146s  PASSED (bounded)
+Mfix_x0_NEG              expect=FAIL got=FAIL    OK         133s  FAILED
+leaf_alu                 expect=PASS got=PASS    OK           0s  PASSED (proof)
+leaf_alu_NEG             expect=FAIL got=FAIL    OK           0s  FAILED
+leaf_mul                 expect=PASS got=PASS    OK           0s  PASSED
+leaf_mul_NEG             expect=FAIL got=FAIL    OK           0s  FAILED
+sanity_anyconst_const    expect=PASS got=PASS    OK           2s  PASSED (bounded)
+sanity_anyconst_free     expect=FAIL got=FAIL    OK           2s  FAILED
+```
+
+## Mutation analysis (mutants of DUT-A)
+
+```
+# Mutation analysis of the verification flow (DUT-A)
+
+sanity (unmutated copy m000): survived  (must be 'survived')
+mutants: 120, stillborn (do not compile): 0, valid: 120
+killed: 39/120 (32.5%)
+  by simulation: 39   by formal: 39   by both: 39   formal only: 0   simulation only: 0
+  formal template alu_sym_regs     kills 23  (unknown/timeout 0)
+  formal template mul_integration  kills 27  (unknown/timeout 0)
+  formal template branch           kills 25  (unknown/timeout 0)
+  formal template loadstore        kills 29  (unknown/timeout 0)
+  formal template x0               kills 14  (unknown/timeout 0)
+  formal template regfile          kills 29  (unknown/timeout 0)
+```
+
+### Classification of the survivors
+
+```
+# Classification of surviving mutants
+
+valid mutants: 120; killed: 39; survived: 81
+
+ 31  outside ISA_COMMON: only affects instructions that are not checked
+ 18  equivalent mutant: no behavioural change possible
+ 16  illegal-instruction detection only
+ 12  masked by the environment
+  4  no architectural effect: privilege/CSR/trace/reset state that the checked state does not include
+
+mutants that can affect the checked space: 39 killed + 0 unclassified = 39
+mutation score on those: 39/39 (100.0%)
 ```

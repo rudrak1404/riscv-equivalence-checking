@@ -1,3 +1,3 @@
-## run: top=formR_A core=A depth=34 engine=bmc3 defs='-DNOMUL' bsrc='orig'
-No output asserted in 34 frames. Resource limit reached (conf limit 0). Time =     1.55 sec
+## run: top=formR_A core=A depth=34 engine=bmc3 defs='-DNOMUL' asrc='orig' bsrc='orig'
+No output asserted in 34 frames. Resource limit reached (conf limit 0). Time =     1.40 sec
 ##   Status: PASSED (bounded)

@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 # course brief from the instructor (not part of this work)
 *.docx
+*.pdf
